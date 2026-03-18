@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { MapPin, Users2 } from "lucide-react";
 
 const markets = [
@@ -26,7 +26,7 @@ export function TargetMarket() {
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5 }}
           >
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6 text-slate-900">
@@ -85,7 +85,7 @@ export function TargetMarket() {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.8 }}
             className="relative h-[500px] rounded-3xl overflow-hidden glass-card border border-slate-200 shadow-2xl shadow-slate-200/50"
           >

@@ -1,5 +1,4 @@
-
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 
 const packages = [
@@ -77,7 +76,7 @@ export function Pricing() {
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className={`glass-card p-8 flex flex-col relative ${pkg.popular ? "border-teal-500 shadow-[0_8px_30px_rgba(13,148,136,0.12)] ring-1 ring-teal-500/20" : ""}`}
             >
@@ -128,7 +127,7 @@ export function Pricing() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5 }}
           className="glass-card p-8 md:p-12 bg-slate-50/50"
         >

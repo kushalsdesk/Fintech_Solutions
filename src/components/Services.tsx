@@ -1,10 +1,12 @@
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import React, { useRef } from "react";
 import {
+  FileText,
   Calculator,
   Landmark,
   Users,
   Briefcase,
+  FileSignature,
   PieChart,
   Globe,
 } from "lucide-react";
@@ -73,7 +75,7 @@ function ServiceCard({
         scale: 0.9,
       }}
       whileInView={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
-      viewport={{ once: false, margin: "-15%" }}
+      viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.7, ease: "easeOut" }}
       className={`relative w-full md:w-[45%] ${isEven ? "md:mr-auto" : "md:ml-auto"} mb-16 md:mb-24 perspective-1000`}
     >
