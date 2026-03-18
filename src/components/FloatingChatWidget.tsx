@@ -23,18 +23,17 @@ export function FloatingChatWidget() {
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
       <SheetTrigger >
         <motion.button
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
+          initial={{ x: 50, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
           transition={{
             type: "spring",
             stiffness: 260,
             damping: 20,
             delay: 1,
           }}
-          className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 flex items-center gap-2 bg-slate-900 text-white px-5 py-3.5 rounded-full shadow-2xl shadow-slate-900/20 hover:bg-slate-800 hover:scale-105 transition-all active:scale-95"
+          className="fixed bottom-24 right-0 z-50 flex items-center justify-center bg-slate-900 text-white p-3 md:p-4 rounded-l-xl shadow-2xl shadow-slate-900/20 hover:bg-slate-800 hover:-translate-x-1 transition-all active:scale-95"
         >
-          <MessageCircle className="w-5 h-5" />
-          <span className="font-medium text-sm md:text-base">Book an Appointment</span>
+          <MessageCircle className="w-6 h-6" />
         </motion.button>
       </SheetTrigger>
 

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Building2, Menu, X } from "lucide-react";
 import { useState } from "react";
 
@@ -40,35 +40,41 @@ export function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="md:hidden glass border-t border-slate-200 px-6 py-4 flex flex-col gap-4 bg-white/90"
-        >
-          <a
-            href="#services"
-            className="text-slate-600 hover:text-teal-600 font-medium"
-            onClick={() => setIsOpen(false)}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="md:hidden glass border-t border-slate-200 bg-white/90 overflow-hidden"
           >
-            Services
-          </a>
-          <a
-            href="#pricing"
-            className="text-slate-600 hover:text-teal-600 font-medium"
-            onClick={() => setIsOpen(false)}
-          >
-            Pricing
-          </a>
-          <a
-            href="#clients"
-            className="text-slate-600 hover:text-teal-600 font-medium"
-            onClick={() => setIsOpen(false)}
-          >
-            Clients
-          </a>
-        </motion.div>
-      )}
+            <div className="px-6 py-4 flex flex-col gap-4">
+              <a
+                href="#services"
+                className="text-slate-600 hover:text-teal-600 font-medium"
+                onClick={() => setIsOpen(false)}
+              >
+                Services
+              </a>
+              <a
+                href="#pricing"
+                className="text-slate-600 hover:text-teal-600 font-medium"
+                onClick={() => setIsOpen(false)}
+              >
+                Pricing
+              </a>
+              <a
+                href="#clients"
+                className="text-slate-600 hover:text-teal-600 font-medium"
+                onClick={() => setIsOpen(false)}
+              >
+                Clients
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }
