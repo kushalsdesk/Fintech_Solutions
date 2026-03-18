@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 import { Calculator, CheckCircle2, Building2 } from "lucide-react";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
@@ -11,9 +11,16 @@ export function HeroIllustration() {
   const node4Ref = useRef<HTMLDivElement>(null); // Earning
   const hubRef = useRef<HTMLDivElement>(null); // Center Hub
 
-  // CountUp logic for Calculated Node
   const count = useMotionValue(0);
   const displayCount = useTransform(count, (v) => v.toFixed(2));
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   useEffect(() => {
     const controls = animate(count, [4.25, 3.68, 2.44, 5.72, 7.79, 6.56, 4.88], {
@@ -25,12 +32,12 @@ export function HeroIllustration() {
     return controls.stop;
   }, [count]);
 
-  // Shimmer effect for skeleton loaders
   const Shimmer = () => (
     <motion.div
       className="absolute inset-0 z-10 bg-gradient-to-r from-transparent via-white/60 to-transparent"
       animate={{ x: ["-100%", "200%", "200%", "-100%"] }}
       transition={{ duration: 6, times: [0, 0.4, 0.6, 1], repeat: Infinity, ease: "easeInOut" }}
+      style={{ willChange: "transform" }}
     />
   );
 
@@ -39,7 +46,6 @@ export function HeroIllustration() {
       ref={containerRef}
       className="relative w-full max-w-5xl mx-auto mt-8 md:mt-12 flex flex-col md:block items-center gap-12 md:gap-0 md:h-[500px] z-10"
     >
-      {/* SVG Defs for Gradients */}
       <svg className="absolute w-0 h-0">
         <defs>
           <linearGradient id="tealBlue" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -49,111 +55,105 @@ export function HeroIllustration() {
         </defs>
       </svg>
 
-      {/* Desktop Beams */}
-      {/* Earning -> Hub */}
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={node4Ref}
-        toRef={hubRef}
-        curvature={0}
-        pathColor="#e2e8f0"
-        pathOpacity={0.5}
-        gradientStartColor="#0d9488"
-        gradientStopColor="#2563eb"
-        duration={8}
-        className="hidden md:block"
-      />
-      {/* Calculated -> Hub */}
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={node1Ref}
-        toRef={hubRef}
-        curvature={-40}
-        pathColor="#e2e8f0"
-        pathOpacity={0.5}
-        gradientStartColor="#0d9488"
-        gradientStopColor="#2563eb"
-        duration={8}
-        className="hidden md:block"
-      />
-      {/* GST -> Hub */}
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={node2Ref}
-        toRef={hubRef}
-        curvature={40}
-        pathColor="#e2e8f0"
-        pathOpacity={0.5}
-        gradientStartColor="#0d9488"
-        gradientStopColor="#2563eb"
-        duration={8}
-        className="hidden md:block"
-      />
-      {/* Hub -> Q3 Revenue */}
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={hubRef}
-        toRef={node3Ref}
-        curvature={0}
-        pathColor="#e2e8f0"
-        pathOpacity={0.5}
-        gradientStartColor="#2563eb"
-        gradientStopColor="#10b981"
-        duration={8}
-        className="hidden md:block"
-      />
+      {/* Beams */}
+      {isMobile ? (
+        <>
+          {/* Mobile Beams (Backbone) */}
+          <AnimatedBeam
+            containerRef={containerRef}
+            fromRef={node4Ref}
+            toRef={node1Ref}
+            isStraight={true}
+            pathColor="#e2e8f0"
+            pathOpacity={0.5}
+            gradientStartColor="#0d9488"
+            gradientStopColor="#2563eb"
+            duration={4}
+          />
+          <AnimatedBeam
+            containerRef={containerRef}
+            fromRef={node1Ref}
+            toRef={node2Ref}
+            isStraight={true}
+            pathColor="#e2e8f0"
+            pathOpacity={0.5}
+            gradientStartColor="#0d9488"
+            gradientStopColor="#2563eb"
+            duration={4}
+          />
+          <AnimatedBeam
+            containerRef={containerRef}
+            fromRef={node2Ref}
+            toRef={hubRef}
+            isStraight={true}
+            pathColor="#e2e8f0"
+            pathOpacity={0.5}
+            gradientStartColor="#0d9488"
+            gradientStopColor="#2563eb"
+            duration={4}
+          />
+          <AnimatedBeam
+            containerRef={containerRef}
+            fromRef={hubRef}
+            toRef={node3Ref}
+            isStraight={true}
+            pathColor="#e2e8f0"
+            pathOpacity={0.5}
+            gradientStartColor="#2563eb"
+            gradientStopColor="#10b981"
+            duration={4}
+          />
+        </>
+      ) : (
+        <>
+          {/* Desktop Beams */}
+          <AnimatedBeam
+            containerRef={containerRef}
+            fromRef={node4Ref}
+            toRef={hubRef}
+            curvature={0}
+            pathColor="#e2e8f0"
+            pathOpacity={0.5}
+            gradientStartColor="#0d9488"
+            gradientStopColor="#2563eb"
+            duration={8}
+          />
+          <AnimatedBeam
+            containerRef={containerRef}
+            fromRef={node1Ref}
+            toRef={hubRef}
+            curvature={-40}
+            pathColor="#e2e8f0"
+            pathOpacity={0.5}
+            gradientStartColor="#0d9488"
+            gradientStopColor="#2563eb"
+            duration={8}
+          />
+          <AnimatedBeam
+            containerRef={containerRef}
+            fromRef={node2Ref}
+            toRef={hubRef}
+            curvature={40}
+            pathColor="#e2e8f0"
+            pathOpacity={0.5}
+            gradientStartColor="#0d9488"
+            gradientStopColor="#2563eb"
+            duration={8}
+          />
+          <AnimatedBeam
+            containerRef={containerRef}
+            fromRef={hubRef}
+            toRef={node3Ref}
+            curvature={0}
+            pathColor="#e2e8f0"
+            pathOpacity={0.5}
+            gradientStartColor="#2563eb"
+            gradientStopColor="#10b981"
+            duration={8}
+          />
+        </>
+      )}
 
-      {/* Mobile Beams (Backbone) */}
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={node4Ref}
-        toRef={node1Ref}
-        curvature={0}
-        pathColor="#e2e8f0"
-        pathOpacity={0.5}
-        gradientStartColor="#0d9488"
-        gradientStopColor="#2563eb"
-        duration={4}
-        className="block md:hidden"
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={node1Ref}
-        toRef={node2Ref}
-        curvature={0}
-        pathColor="#e2e8f0"
-        pathOpacity={0.5}
-        gradientStartColor="#0d9488"
-        gradientStopColor="#2563eb"
-        duration={4}
-        className="block md:hidden"
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={node2Ref}
-        toRef={hubRef}
-        curvature={0}
-        pathColor="#e2e8f0"
-        pathOpacity={0.5}
-        gradientStartColor="#0d9488"
-        gradientStopColor="#2563eb"
-        duration={4}
-        className="block md:hidden"
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={hubRef}
-        toRef={node3Ref}
-        curvature={0}
-        pathColor="#e2e8f0"
-        pathOpacity={0.5}
-        gradientStartColor="#2563eb"
-        gradientStopColor="#10b981"
-        duration={4}
-        className="block md:hidden"
-      />
-
-      {/* Node 4: Currency/Earning (Far Left) */}
       <motion.div
         ref={node4Ref}
         initial={{ opacity: 0, scale: 0.8 }}
@@ -183,13 +183,14 @@ export function HeroIllustration() {
             strokeLinecap="round"
             strokeDasharray="289"
             strokeDashoffset="289"
-            animate={{ strokeDashoffset: [289, 100, 100, 289] }}
+            animate={{ strokeDashoffset: [289, 40, 40, 289] }}
             transition={{
               duration: 6,
               times: [0, 0.4, 0.6, 1],
               ease: "easeInOut",
               repeat: Infinity,
             }}
+            style={{ willChange: "stroke-dashoffset" }}
           />
         </svg>
         <span className="text-xl md:text-3xl font-bold text-slate-800 relative z-10">
@@ -200,7 +201,6 @@ export function HeroIllustration() {
         </span>
       </motion.div>
 
-      {/* Node 1: Tax/Calculation Card (Mid Left Top) */}
       <motion.div
         ref={node1Ref}
         initial={{ opacity: 0, x: -20 }}
@@ -231,7 +231,6 @@ export function HeroIllustration() {
         </div>
       </motion.div>
 
-      {/* Node 2: Packaging/Compliance (Mid Left Bottom) */}
       <motion.div
         ref={node2Ref}
         initial={{ opacity: 0, x: -20 }}
@@ -277,6 +276,7 @@ export function HeroIllustration() {
             ease: "easeOut",
             delay: 0,
           }}
+          style={{ willChange: "transform, opacity" }}
         />
         {/* Ripple 2 */}
         <motion.div
@@ -288,6 +288,7 @@ export function HeroIllustration() {
             ease: "easeOut",
             delay: 1.5,
           }}
+          style={{ willChange: "transform, opacity" }}
         />
         <div className="w-[52px] h-[52px] md:w-[60px] md:h-[60px] bg-teal-50/80 rounded-xl md:rounded-2xl flex items-center justify-center relative z-10">
           <div className="absolute inset-0 bg-teal-400/20 blur-xl rounded-full"></div>
@@ -295,7 +296,6 @@ export function HeroIllustration() {
         </div>
       </motion.div>
 
-      {/* Node 3: Growth/Chart (Right) */}
       <motion.div
         ref={node3Ref}
         initial={{ opacity: 0, x: 20 }}
