@@ -25,6 +25,7 @@ export function HeroIllustration() {
     return controls.stop;
   }, [count]);
 
+  // Shimmer effect for skeleton loaders
   const Shimmer = () => (
     <motion.div
       className="absolute inset-0 z-10 bg-gradient-to-r from-transparent via-white/60 to-transparent"
@@ -38,6 +39,7 @@ export function HeroIllustration() {
       ref={containerRef}
       className="relative w-full max-w-5xl mx-auto mt-8 md:mt-12 flex flex-col md:block items-center gap-12 md:gap-0 md:h-[500px] z-10"
     >
+      {/* SVG Defs for Gradients */}
       <svg className="absolute w-0 h-0">
         <defs>
           <linearGradient id="tealBlue" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -47,7 +49,7 @@ export function HeroIllustration() {
         </defs>
       </svg>
 
-      {/* Beams */}
+      {/* Desktop Beams */}
       {/* Earning -> Hub */}
       <AnimatedBeam
         containerRef={containerRef}
@@ -59,6 +61,7 @@ export function HeroIllustration() {
         gradientStartColor="#0d9488"
         gradientStopColor="#2563eb"
         duration={8}
+        className="hidden md:block"
       />
       {/* Calculated -> Hub */}
       <AnimatedBeam
@@ -71,6 +74,7 @@ export function HeroIllustration() {
         gradientStartColor="#0d9488"
         gradientStopColor="#2563eb"
         duration={8}
+        className="hidden md:block"
       />
       {/* GST -> Hub */}
       <AnimatedBeam
@@ -83,6 +87,7 @@ export function HeroIllustration() {
         gradientStartColor="#0d9488"
         gradientStopColor="#2563eb"
         duration={8}
+        className="hidden md:block"
       />
       {/* Hub -> Q3 Revenue */}
       <AnimatedBeam
@@ -95,9 +100,60 @@ export function HeroIllustration() {
         gradientStartColor="#2563eb"
         gradientStopColor="#10b981"
         duration={8}
+        className="hidden md:block"
       />
 
-      {/* Node 4: Currency/Earning  */}
+      {/* Mobile Beams (Backbone) */}
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={node4Ref}
+        toRef={node1Ref}
+        curvature={0}
+        pathColor="#e2e8f0"
+        pathOpacity={0.5}
+        gradientStartColor="#0d9488"
+        gradientStopColor="#2563eb"
+        duration={4}
+        className="block md:hidden"
+      />
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={node1Ref}
+        toRef={node2Ref}
+        curvature={0}
+        pathColor="#e2e8f0"
+        pathOpacity={0.5}
+        gradientStartColor="#0d9488"
+        gradientStopColor="#2563eb"
+        duration={4}
+        className="block md:hidden"
+      />
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={node2Ref}
+        toRef={hubRef}
+        curvature={0}
+        pathColor="#e2e8f0"
+        pathOpacity={0.5}
+        gradientStartColor="#0d9488"
+        gradientStopColor="#2563eb"
+        duration={4}
+        className="block md:hidden"
+      />
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={hubRef}
+        toRef={node3Ref}
+        curvature={0}
+        pathColor="#e2e8f0"
+        pathOpacity={0.5}
+        gradientStartColor="#2563eb"
+        gradientStopColor="#10b981"
+        duration={4}
+        className="block md:hidden"
+      />
+
+      {/* Node 4: Currency/Earning (Far Left) */}
       <motion.div
         ref={node4Ref}
         initial={{ opacity: 0, scale: 0.8 }}
@@ -144,7 +200,7 @@ export function HeroIllustration() {
         </span>
       </motion.div>
 
-      {/* Node 1: Tax/Calculation Card */}
+      {/* Node 1: Tax/Calculation Card (Mid Left Top) */}
       <motion.div
         ref={node1Ref}
         initial={{ opacity: 0, x: -20 }}
@@ -175,7 +231,7 @@ export function HeroIllustration() {
         </div>
       </motion.div>
 
-      {/* Node 2: Packaging/Compliance  */}
+      {/* Node 2: Packaging/Compliance (Mid Left Bottom) */}
       <motion.div
         ref={node2Ref}
         initial={{ opacity: 0, x: -20 }}
@@ -213,7 +269,7 @@ export function HeroIllustration() {
       >
         {/* Ripple 1 */}
         <motion.div
-          className="absolute inset-0 rounded-[inherit] border-2 border-teal-400/50"
+          className="absolute inset-0 rounded-2xl md:rounded-[32px] border-2 border-teal-400/50"
           animate={{ scale: [1, 1.5], opacity: [1, 0] }}
           transition={{
             duration: 3,
@@ -224,7 +280,7 @@ export function HeroIllustration() {
         />
         {/* Ripple 2 */}
         <motion.div
-          className="absolute inset-0 rounded-[inherit] border-2 border-teal-400/50"
+          className="absolute inset-0 rounded-2xl md:rounded-[32px] border-2 border-teal-400/50"
           animate={{ scale: [1, 1.5], opacity: [1, 0] }}
           transition={{
             duration: 3,
@@ -239,7 +295,7 @@ export function HeroIllustration() {
         </div>
       </motion.div>
 
-      {/* Node 3: Growth/Chart  */}
+      {/* Node 3: Growth/Chart (Right) */}
       <motion.div
         ref={node3Ref}
         initial={{ opacity: 0, x: 20 }}
