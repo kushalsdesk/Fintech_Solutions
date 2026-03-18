@@ -21,6 +21,7 @@ export interface AnimatedBeamProps {
   startYOffset?: number
   endXOffset?: number
   endYOffset?: number
+  isStraight?: boolean
 }
 
 export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
@@ -41,6 +42,7 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
   startYOffset = 0,
   endXOffset = 0,
   endYOffset = 0,
+  isStraight = false,
 }) => {
   const id = useId()
   const [pathD, setPathD] = useState("")
@@ -49,17 +51,17 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
   // Calculate the gradient coordinates based on the reverse prop
   const gradientCoordinates = reverse
     ? {
-        x1: ["90%", "-10%"],
-        x2: ["100%", "0%"],
-        y1: ["0%", "0%"],
-        y2: ["0%", "0%"],
-      }
+      x1: ["90%", "-10%"],
+      x2: ["100%", "0%"],
+      y1: ["0%", "0%"],
+      y2: ["0%", "0%"],
+    }
     : {
-        x1: ["10%", "110%"],
-        x2: ["0%", "100%"],
-        y1: ["0%", "0%"],
-        y2: ["0%", "0%"],
-      }
+      x1: ["10%", "110%"],
+      x2: ["0%", "100%"],
+      y1: ["0%", "0%"],
+      y2: ["0%", "0%"],
+    }
 
   useEffect(() => {
     const updatePath = () => {
@@ -82,9 +84,9 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
           rectB.top - containerRect.top + rectB.height / 2 + endYOffset
 
         const controlY = startY - curvature
-        const d = `M ${startX},${startY} Q ${
-          (startX + endX) / 2
-        },${controlY} ${endX},${endY}`
+        const d = isStraight
+          ? `M ${startX},${startY} L ${endX},${endY}`
+          : `M ${startX},${startY} Q ${(startX + endX) / 2},${controlY} ${endX},${endY}`
         setPathD(d)
       }
     }
@@ -102,9 +104,20 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
     // Call the updatePath initially to set the initial path
     updatePath()
 
+    // Fallbacks for layout shifts after initial render (fixes build issues on mobile)
+    const t1 = setTimeout(updatePath, 100)
+    const t2 = setTimeout(updatePath, 500)
+    const t3 = setTimeout(updatePath, 1000)
+
+    window.addEventListener("resize", updatePath)
+
     // Clean up the observer on component unmount
     return () => {
       resizeObserver.disconnect()
+      window.removeEventListener("resize", updatePath)
+      clearTimeout(t1)
+      clearTimeout(t2)
+      clearTimeout(t3)
     }
   }, [
     containerRef,
@@ -115,6 +128,7 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
     startYOffset,
     endXOffset,
     endYOffset,
+    isStraight,
   ])
 
   return (
