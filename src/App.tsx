@@ -4,6 +4,7 @@ import { Services } from "./components/Services";
 import { Pricing } from "./components/Pricing";
 import { TargetMarket } from "./components/TargetMarket";
 import { Footer } from "./components/Footer";
+import { FloatingChatWidget } from "./components/FloatingChatWidget";
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         <TargetMarket />
       </main>
       <Footer />
+      <FloatingChatWidget />
     </div>
   );
 }

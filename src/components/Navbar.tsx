@@ -28,9 +28,6 @@ export function Navbar() {
           <a href="#clients" className="hover:text-teal-600 transition-colors">
             Clients
           </a>
-          <button className="bg-slate-900 text-white px-5 py-2.5 rounded-full hover:bg-slate-800 transition-colors shadow-sm">
-            Get Started
-          </button>
         </div>
 
         {/* Mobile Nav Toggle */}
@@ -70,9 +67,6 @@ export function Navbar() {
           >
             Clients
           </a>
-          <button className="bg-slate-900 text-white px-4 py-2.5 rounded-full w-full mt-2 font-medium shadow-sm">
-            Get Started
-          </button>
         </motion.div>
       )}
     </nav>
