@@ -1,12 +1,32 @@
-import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { useState, useEffect } from "react";
+import { motion, useMotionValue, useTransform, animate } from "framer-motion";
+import { CheckCircle2, ArrowRight, Leaf, Building2, Diamond } from "lucide-react";
+
+function AnimatedPrice({ value }: { value: number }) {
+  const count = useMotionValue(value);
+  const display = useTransform(count, (latest) =>
+    Math.round(latest).toLocaleString("en-IN")
+  );
+
+  useEffect(() => {
+    const controls = animate(count, value, {
+      duration: 0.8,
+      ease: "easeOut",
+    });
+    return controls.stop;
+  }, [value, count]);
+
+  return <motion.span>{display}</motion.span>;
+}
 
 const packages = [
   {
     name: "Starter Plan",
-    price: "₹1,999",
-    period: "/month",
-    description: "Perfect for freelancers and small traders starting out.",
+    badge: "STANDARD",
+    icon: Leaf,
+    monthlyPrice: 1999,
+    yearlyPrice: 19999,
+    description: "Perfect for freelancers and small traders starting out with a clean and simple setup.",
     features: [
       "Basic Accounting",
       "GST Filing",
@@ -17,9 +37,11 @@ const packages = [
   },
   {
     name: "Business Plan",
-    price: "₹4,999",
-    period: "/month",
-    description: "Ideal for growing SMEs and established retail stores.",
+    badge: "MOST POPULAR",
+    icon: Building2,
+    monthlyPrice: 4999,
+    yearlyPrice: 49999,
+    description: "The comprehensive solution for growing SMEs looking for fully customized financial management.",
     features: [
       "Advanced Accounting",
       "GST & TDS Filing",
@@ -30,9 +52,11 @@ const packages = [
   },
   {
     name: "Premium Plan",
-    price: "₹9,999",
-    period: "/month",
-    description: "Comprehensive solution for larger businesses and startups.",
+    badge: "PREMIUM",
+    icon: Diamond,
+    monthlyPrice: 9999,
+    yearlyPrice: 99999,
+    description: "For businesses seeking a solid foundation with room for refinement and dedicated support.",
     features: [
       "Full Accounting",
       "GST, TDS & Payroll",
@@ -56,71 +80,149 @@ const oneTimeServices = [
 ];
 
 export function Pricing() {
+  const [isYearly, setIsYearly] = useState(false);
+
   return (
-    <section id="pricing" className="py-32 px-6 relative z-10 bg-white">
+    <section id="pricing" className="py-32 px-6 relative z-10 bg-slate-50 overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-20 text-center">
+        <div className="mb-12 text-center">
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6 text-slate-900">
             Transparent Pricing
           </h2>
           <p className="text-slate-500 text-lg md:text-xl max-w-2xl mx-auto font-light">
-            Choose a monthly package that fits your business needs, or opt for
-            our one-time services.
+            Find the ideal plan that fits your budget and goals. Make informed choices with ease.
           </p>
         </div>
 
-        {/* Monthly Packages */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
-          {packages.map((pkg, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`glass-card p-8 flex flex-col relative ${pkg.popular ? "border-teal-500 shadow-[0_8px_30px_rgba(13,148,136,0.12)] ring-1 ring-teal-500/20" : ""}`}
+        {/* Monthly / Yearly Toggle */}
+        <div className="flex justify-center mb-20">
+          <div className="bg-slate-200/60 p-1.5 rounded-full inline-flex relative shadow-inner">
+            <div
+              className={`absolute inset-y-1.5 left-1.5 w-[calc(50%-6px)] bg-white rounded-full shadow-sm transition-transform duration-300 ease-out ${isYearly ? "translate-x-full" : "translate-x-0"
+                }`}
+            />
+            <button
+              onClick={() => setIsYearly(false)}
+              className={`relative z-10 px-8 py-2.5 text-sm font-bold rounded-full transition-colors duration-300 ${!isYearly ? "text-slate-900" : "text-slate-500 hover:text-slate-700"
+                }`}
             >
-              {pkg.popular && (
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-teal-500 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
-                  Most Popular
-                </div>
-              )}
-              <h3 className="text-xl font-bold mb-2 text-slate-900">
-                {pkg.name}
-              </h3>
-              <p className="text-slate-500 text-sm mb-6 h-10">
-                {pkg.description}
-              </p>
-              <div className="mb-8">
-                <span className="text-4xl font-bold tracking-tight text-slate-900">
-                  {pkg.price}
-                </span>
-                <span className="text-slate-500 text-sm font-medium">
-                  {pkg.period}
-                </span>
-              </div>
-
-              <ul className="space-y-4 mb-8 flex-grow">
-                {pkg.features.map((feature, i) => (
-                  <li
-                    key={i}
-                    className="flex items-start gap-3 text-slate-600 text-sm"
-                  >
-                    <CheckCircle2
-                      className={`w-5 h-5 shrink-0 ${pkg.popular ? "text-teal-500" : "text-slate-400"}`}
-                    />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <button
-                className={`w-full py-3.5 rounded-xl font-semibold transition-all shadow-sm ${pkg.popular ? "bg-teal-600 text-white hover:bg-teal-700 hover:shadow-md" : "bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100"}`}
+              Monthly
+            </button>
+            <button
+              onClick={() => setIsYearly(true)}
+              className={`relative z-10 px-8 py-2.5 text-sm font-bold rounded-full transition-colors duration-300 flex items-center justify-center ${isYearly ? "text-slate-900" : "text-slate-500 hover:text-slate-700"
+                }`}
+            >
+              Yearly
+              {/* Superscript Badge */}
+              <span
+                className={`absolute -top-2.5 -right-3 text-[10px] font-extrabold px-2 py-0.5 rounded-full transition-all duration-300 shadow-sm ${isYearly
+                  ? "bg-emerald-100 text-emerald-700 scale-100 opacity-100"
+                  : "bg-slate-200 text-slate-500 scale-90 opacity-0 pointer-events-none"
+                  }`}
               >
-                Select Plan
-              </button>
-            </motion.div>
-          ))}
+                +16%
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* Pricing Cards */}
+        <div className="flex flex-col lg:flex-row justify-center items-stretch gap-6 lg:gap-4 mb-32 max-w-6xl mx-auto">
+          {packages.map((pkg, index) => {
+            const isMiddle = index === 1;
+            const isLeft = index === 0;
+            const isRight = index === 2;
+
+            return (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: index * 0.15, ease: "easeOut" }}
+                className={`relative w-full max-w-sm p-8 md:p-10 rounded-[2rem] transition-all duration-500 flex flex-col group cursor-pointer transform-gpu bg-white border
+                  ${isMiddle
+                    ? "z-20 border-slate-200 shadow-2xl lg:scale-105 lg:mx-2 hover:shadow-[0_0_40px_rgba(20,184,166,0.25)] hover:border-teal-200"
+                    : "z-10 border-slate-200 shadow-lg hover:shadow-xl"
+                  }
+                  ${isLeft ? "hover:border-teal-400" : ""}
+                  ${isRight ? "overflow-hidden" : ""}
+                `}
+              >
+                {/* Premium Card Hover Gradient */}
+                {isRight && (
+                  <div className="absolute inset-0 bg-gradient-to-br from-teal-50/80 via-white to-purple-50/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0" />
+                )}
+
+                <div className="relative z-10 flex flex-col h-full">
+                  {/* Icon */}
+                  <div
+                    className={`w-14 h-14 rounded-full flex items-center justify-center mb-6 transition-colors duration-300 ${isMiddle
+                      ? "bg-teal-500 text-white shadow-md shadow-teal-500/20"
+                      : "bg-slate-100 text-slate-700 group-hover:bg-teal-50 group-hover:text-teal-600"
+                      }`}
+                  >
+                    <pkg.icon className="w-6 h-6" />
+                  </div>
+
+                  {/* Badge */}
+                  <div
+                    className={`text-[10px] font-bold px-3 py-1.5 rounded-full w-fit mb-6 tracking-widest uppercase ${isMiddle
+                      ? "bg-teal-100 text-teal-700"
+                      : "bg-slate-100 text-slate-700"
+                      }`}
+                  >
+                    {pkg.badge}
+                  </div>
+
+                  {/* Price */}
+                  <div className="mb-6 flex items-start">
+                    <span className="text-2xl font-semibold mt-1.5 mr-1 text-slate-500">
+                      ₹
+                    </span>
+                    <span className="text-6xl font-extrabold tracking-tight text-slate-900">
+                      <AnimatedPrice
+                        value={isYearly ? pkg.yearlyPrice : pkg.monthlyPrice}
+                      />
+                    </span>
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-sm mb-8 leading-relaxed text-slate-500">
+                    {pkg.description}
+                  </p>
+
+                  {/* Features */}
+                  <ul className="space-y-5 mb-10 flex-grow">
+                    {pkg.features.map((feature, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-3 text-sm font-medium"
+                      >
+                        <CheckCircle2
+                          className={`w-5 h-5 shrink-0 ${isMiddle ? "text-teal-500" : "text-slate-400"
+                            }`}
+                        />
+                        <span className="text-slate-700">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Minimal Animated Footer */}
+                  <div className="mt-auto pt-6 border-t border-slate-200/60 flex items-center justify-between relative z-10">
+                    <span className="text-sm font-bold transition-colors text-slate-900 group-hover:text-teal-600">
+                      Get started
+                    </span>
+                    <div className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 overflow-hidden relative bg-slate-50 group-hover:bg-teal-50">
+                      <ArrowRight className="w-4 h-4 absolute transition-all duration-300 -translate-x-8 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 text-teal-600" />
+                      <ArrowRight className="w-4 h-4 absolute transition-all duration-300 translate-x-0 opacity-100 group-hover:translate-x-8 group-hover:opacity-0 text-slate-400" />
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* One-Time Services Table */}
@@ -129,7 +231,7 @@ export function Pricing() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5 }}
-          className="glass-card p-8 md:p-12 bg-slate-50/50"
+          className="glass-card p-8 md:p-12 bg-white/60 backdrop-blur-xl border border-slate-200 rounded-[2rem] shadow-xl shadow-slate-200/50"
         >
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
             <div>
@@ -140,8 +242,11 @@ export function Pricing() {
                 A la carte services for specific needs.
               </p>
             </div>
-            <button className="text-sm font-semibold text-teal-600 hover:text-teal-700 transition-colors flex items-center gap-1">
-              View full catalog <span className="text-lg leading-none">→</span>
+            <button className="text-sm font-bold text-teal-600 hover:text-teal-700 transition-colors flex items-center gap-1 group">
+              View full catalog{" "}
+              <span className="text-lg leading-none group-hover:translate-x-1 transition-transform">
+                →
+              </span>
             </button>
           </div>
 
@@ -149,12 +254,12 @@ export function Pricing() {
             {oneTimeServices.map((service, index) => (
               <div
                 key={index}
-                className="flex justify-between items-center py-3 border-b border-slate-200/60"
+                className="flex justify-between items-center py-3 border-b border-slate-200/60 hover:border-teal-200 transition-colors"
               >
                 <span className="text-slate-700 font-medium">
                   {service.name}
                 </span>
-                <span className="text-slate-500 font-mono text-sm bg-white px-2 py-1 rounded border border-slate-100">
+                <span className="text-slate-500 font-mono text-sm bg-white px-3 py-1 rounded-lg border border-slate-100 shadow-sm">
                   {service.price}
                 </span>
               </div>
