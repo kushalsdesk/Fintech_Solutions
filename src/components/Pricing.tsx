@@ -2,14 +2,12 @@ import { useState, useEffect, useRef } from "react";
 import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 import { CheckCircle2, ArrowRight, Leaf, Building2, Crown } from "lucide-react";
 
-// Animated price that smoothly counts between values without jump-flicker
 function AnimatedPrice({ value }: { value: number }) {
   const count = useMotionValue(value);
   const display = useTransform(count, (latest) =>
     Math.round(latest).toLocaleString("en-IN")
   );
 
-  // Track previous value to always animate FROM the last displayed value
   const prevValue = useRef(value);
 
   useEffect(() => {
@@ -19,7 +17,7 @@ function AnimatedPrice({ value }: { value: number }) {
     });
     prevValue.current = value;
     return controls.stop;
-  }, [value]); // `count` is a stable MotionValue ref, safe to omit
+  }, [value]);
 
   return <motion.span>{display}</motion.span>;
 }
@@ -87,7 +85,6 @@ const oneTimeServices = [
   { name: "Landing Page", price: "₹4,000 – ₹8,000" },
 ];
 
-// Card animation variants — defined outside component so they're never recreated
 const cardVariants = {
   hidden: { opacity: 0, y: 40 },
   visible: (i: number) => ({
@@ -97,7 +94,6 @@ const cardVariants = {
   }),
 };
 
-// One-time section variant
 const sectionVariant = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
@@ -153,7 +149,7 @@ export function Pricing() {
                   : "bg-slate-200 text-slate-500 scale-90 opacity-0 pointer-events-none"
                   }`}
               >
-                ~16%
+                save 16%
               </span>
             </button>
           </div>
@@ -170,17 +166,13 @@ export function Pricing() {
                 key={pkg.name}
                 custom={index}
                 variants={cardVariants}
-                // Use `whileInView` with `amount: 0.3` — fires once element is
-                // 30% visible and `once: true` prevents ANY re-trigger on scroll
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
                 className={`relative w-full max-w-sm p-8 md:p-10 rounded-[2rem] transition-all duration-500 flex flex-col cursor-pointer transform-gpu bg-white border
                   ${isMiddle
-                    ? // Middle card: always-on elevated state (works on mobile too)
-                    "z-20 border-slate-200 shadow-2xl lg:scale-105 lg:mx-2 shadow-[0_0_40px_rgba(20,184,166,0.25)] border-teal-200"
-                    : // Side cards: hover on desktop, always active on mobile via @media
-                    "z-10 border-slate-200 shadow-lg hover:shadow-xl hover:border-teal-400 mobile-card-active"
+                    ? "z-20 border-slate-200 shadow-2xl lg:scale-105 lg:mx-2 shadow-[0_0_40px_rgba(20,184,166,0.25)] border-teal-200"
+                    : "z-10 border-slate-200 shadow-lg hover:shadow-xl hover:border-teal-400 mobile-card-active"
                   }
                   ${isRight ? "overflow-hidden group" : "group"}
                 `}
@@ -239,7 +231,7 @@ export function Pricing() {
                   </p>
 
                   {/* Features */}
-                  <ul className="space-y-5 mb-10 flex-grow">
+                  <ul className="space-y-5 mb-10 grow">
                     {pkg.features.map((feature) => (
                       <li
                         key={feature}
