@@ -42,19 +42,19 @@ const faqs = [
 
 const carouselItems = [
   {
-    image: "/src/assets/city.jpg",
+    image: "/city.jpg",
     badgeTitle: "Trusted by",
     badgeValue: "500+",
     badgeSubtitle: "Businesses",
   },
   {
-    image: "/src/assets/tax.jpg",
+    image: "/tax.jpg",
     badgeTitle: "Successfully Filed",
     badgeValue: "10k+",
     badgeSubtitle: "Tax Returns",
   },
   {
-    image: "/src/assets/trust.jpg",
+    image: "/trust.jpg",
     badgeTitle: "Client Rating",
     badgeValue: "4.9/5",
     badgeSubtitle: "on Google Reviews",
@@ -146,9 +146,9 @@ export function TargetMarket() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.8 }}
-            className="relative h-[500px] rounded-3xl overflow-hidden glass-card border border-slate-200 shadow-2xl shadow-slate-200/50"
+            className="relative h-125 rounded-3xl overflow-hidden glass-card border border-slate-200 shadow-2xl shadow-slate-200/50"
           >
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent z-10"></div>
+            <div className="absolute inset-0 bg-linear-to-t from-slate-900/80 via-slate-900/20 to-transparent z-10"></div>
 
             <AnimatePresence mode="wait">
               <motion.img
