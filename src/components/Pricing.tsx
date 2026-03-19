@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, useMotionValue, useTransform, animate } from "framer-motion";
-import { CheckCircle2, ArrowRight, Leaf, Building2, Diamond } from "lucide-react";
+import { CheckCircle2, ArrowRight, Leaf, Building2, Crown } from "lucide-react";
 
 function AnimatedPrice({ value }: { value: number }) {
   const count = useMotionValue(value);
@@ -53,7 +53,7 @@ const packages = [
   {
     name: "Premium Plan",
     badge: "PREMIUM",
-    icon: Diamond,
+    icon: Crown,
     monthlyPrice: 9999,
     yearlyPrice: 99999,
     description: "For businesses seeking a solid foundation with room for refinement and dedicated support.",
@@ -144,15 +144,19 @@ export function Pricing() {
                 className={`relative w-full max-w-sm p-8 md:p-10 rounded-[2rem] transition-all duration-500 flex flex-col group cursor-pointer transform-gpu bg-white border
                   ${isMiddle
                     ? "z-20 border-slate-200 shadow-2xl lg:scale-105 lg:mx-2 hover:shadow-[0_0_40px_rgba(20,184,166,0.25)] hover:border-teal-200"
-                    : "z-10 border-slate-200 shadow-lg hover:shadow-xl"
+                    : "z-10 border-slate-200 shadow-lg hover:shadow-xl hover:border-teal-400"
                   }
-                  ${isLeft ? "hover:border-teal-400" : ""}
                   ${isRight ? "overflow-hidden" : ""}
                 `}
               >
                 {/* Premium Card Hover Gradient */}
                 {isRight && (
-                  <div className="absolute inset-0 bg-gradient-to-br from-teal-50/80 via-white to-purple-50/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0" />
+                  <>
+                    <div className="absolute inset-0 bg-gradient-to-br from-teal-200/50 via-emerald-100/30 to-teal-300/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0 rounded-[2rem]" />
+                    <div className="absolute inset-0 overflow-hidden rounded-[2rem] z-0 pointer-events-none">
+                      <div className="absolute inset-0 w-[150%] h-full bg-gradient-to-r from-transparent via-white to-transparent -translate-x-[150%] group-hover:translate-x-[100%] transition-transform duration-[1.2s] ease-in-out skew-x-12" />
+                    </div>
+                  </>
                 )}
 
                 <div className="relative z-10 flex flex-col h-full">
@@ -242,12 +246,6 @@ export function Pricing() {
                 A la carte services for specific needs.
               </p>
             </div>
-            <button className="text-sm font-bold text-teal-600 hover:text-teal-700 transition-colors flex items-center gap-1 group">
-              View full catalog{" "}
-              <span className="text-lg leading-none group-hover:translate-x-1 transition-transform">
-                →
-              </span>
-            </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-6">
