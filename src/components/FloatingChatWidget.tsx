@@ -13,9 +13,10 @@ export function FloatingChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!message.trim()) return;
+    // Handle message submission here
     setMessage("");
   };
 
@@ -42,7 +43,7 @@ export function FloatingChatWidget() {
         className="!w-full sm:!w-[400px] sm:!max-w-[400px] p-0 flex flex-col h-full border-l border-slate-200 bg-slate-50"
       >
         <SheetHeader className="p-6 bg-white border-b border-slate-100 flex flex-row items-center justify-between space-y-0">
-          <SheetTitle className="text-lg font-semibold text-slate-900 flex items-center gap-2">
+          <SheetTitle className="text-xl font-work font-semibold text-slate-900 flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-teal-500 animate-pulse" />
             Chat with us
           </SheetTitle>
@@ -51,7 +52,7 @@ export function FloatingChatWidget() {
         <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
           <div className="flex gap-3 max-w-[85%]">
             <div className="w-8 h-8 rounded-full bg-teal-100 flex items-center justify-center shrink-0">
-              <span className="text-teal-700 text-xs font-bold">FS</span>
+              <span className="text-teal-700 text-xs font-semibold">FS</span>
             </div>
             <div className="bg-white p-3 rounded-2xl rounded-tl-sm shadow-sm border border-slate-100 text-sm text-slate-700">
               Hi there! 👋 Welcome to FinTech Solutions. How can we help you prepare for FY 2026-27?
@@ -59,7 +60,7 @@ export function FloatingChatWidget() {
           </div>
           <div className="flex gap-3 max-w-[85%]">
             <div className="w-8 h-8 rounded-full bg-teal-100 flex items-center justify-center shrink-0">
-              <span className="text-teal-700 text-xs font-bold">FS</span>
+              <span className="text-teal-700 text-xs font-semibold">FS</span>
             </div>
             <div className="bg-white p-3 rounded-2xl rounded-tl-sm shadow-sm border border-slate-100 text-sm text-slate-700">
               Would you like to book a consultation or do you have a specific question about our services?

@@ -18,7 +18,7 @@ export function Footer() {
               <div className="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center shadow-sm">
                 <Building2 className="w-5 h-5 text-white" />
               </div>
-              <span className="font-semibold text-lg tracking-tight text-slate-900">
+              <span className="font-work font-semibold text-xl tracking-tight text-slate-900">
                 FinTech Solutions
               </span>
             </div>
@@ -48,7 +48,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold mb-6 text-slate-900">Services</h4>
+            <h4 className="font-work font-semibold mb-6 text-slate-900">Services</h4>
             <ul className="space-y-4 text-sm text-slate-500 font-medium">
               <li>
                 <a href="#" className="hover:text-teal-600 transition-colors">
@@ -79,7 +79,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold mb-6 text-slate-900">Company</h4>
+            <h4 className="font-work font-semibold mb-6 text-slate-900">Company</h4>
             <ul className="space-y-4 text-sm text-slate-500 font-medium">
               <li>
                 <a href="#" className="hover:text-teal-600 transition-colors">
@@ -105,11 +105,11 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold mb-6 text-slate-900">Contact</h4>
+            <h4 className="font-work font-semibold mb-6 text-slate-900">Contact</h4>
             <ul className="space-y-4 text-sm text-slate-500 font-medium">
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-teal-600" />
-                <span>Kolkata, West Bengal, India</span>
+                <span>Durgapur, West Bengal, India</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 shrink-0 text-teal-600" />

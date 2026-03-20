@@ -44,19 +44,19 @@ const carouselItems = [
   {
     image: "/city.jpg",
     badgeTitle: "Trusted by",
-    badgeValue: "500+",
+    badgeValue: "50+",
     badgeSubtitle: "Businesses",
   },
   {
     image: "/tax.jpg",
     badgeTitle: "Successfully Filed",
-    badgeValue: "10k+",
+    badgeValue: "1k+",
     badgeSubtitle: "Tax Returns",
   },
   {
     image: "/trust.jpg",
     badgeTitle: "Client Rating",
-    badgeValue: "4.9/5",
+    badgeValue: "4.5/5",
     badgeSubtitle: "on Google Reviews",
   },
 ];
@@ -85,7 +85,7 @@ export function TargetMarket() {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6 text-slate-900">
+            <h2 className="text-3xl md:text-5xl font-work font-semibold mb-6 text-slate-900">
               We Served & got Loved{" "}
               <Heart className="w-10 h-10 inline-block fill-red-500 text-red-500 animate-pulse align-middle" />
             </h2>
@@ -100,7 +100,7 @@ export function TargetMarket() {
                   <Users2 className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold mb-4 text-slate-900">
+                  <h3 className="text-xl font-work font-medium mb-4 text-slate-900">
                     Industries
                   </h3>
                   <div className="flex flex-wrap gap-2.5">
@@ -121,7 +121,7 @@ export function TargetMarket() {
                   <MessageSquareHeart className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold mb-4 text-slate-900">
+                  <h3 className="text-xl font-work font-medium mb-4 text-slate-900">
                     Reviews & Feedback
                   </h3>
                   <div className="flex flex-wrap gap-3">
@@ -146,9 +146,9 @@ export function TargetMarket() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.8 }}
-            className="relative h-125 rounded-3xl overflow-hidden glass-card border border-slate-200 shadow-2xl shadow-slate-200/50"
+            className="relative h-[500px] rounded-3xl overflow-hidden glass-card border border-slate-200 shadow-2xl shadow-slate-200/50"
           >
-            <div className="absolute inset-0 bg-linear-to-t from-slate-900/80 via-slate-900/20 to-transparent z-10"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent z-10"></div>
 
             <AnimatePresence mode="wait">
               <motion.img
@@ -177,7 +177,7 @@ export function TargetMarket() {
                   <p className="text-sm font-medium text-slate-500 mb-1">
                     {carouselItems[currentIndex].badgeTitle}
                   </p>
-                  <p className="text-3xl font-bold text-slate-900 tracking-tight">
+                  <p className="text-3xl font-work font-semibold text-slate-900">
                     {carouselItems[currentIndex].badgeValue}{" "}
                     <span className="text-lg font-medium text-slate-500">
                       {carouselItems[currentIndex].badgeSubtitle}
@@ -200,7 +200,7 @@ export function TargetMarket() {
           className="mt-32 max-w-3xl mx-auto w-full"
         >
           <div className="text-center mb-12">
-            <h3 className="text-2xl md:text-4xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+            <h3 className="text-2xl md:text-4xl font-work font-semibold text-slate-900 mb-4">Frequently Asked Questions</h3>
             <p className="text-slate-500">Got questions? We've got answers.</p>
           </div>
           <div className="space-y-4">
@@ -210,7 +210,7 @@ export function TargetMarket() {
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
                   className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-slate-50 transition-colors"
                 >
-                  <span className="font-semibold text-slate-900">{faq.question}</span>
+                  <span className="font-work font-medium text-lg text-slate-900">{faq.question}</span>
                   <motion.div
                     initial={false}
                     animate={{ rotate: openFaq === index ? 0 : -90 }}

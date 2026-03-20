@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 import { Calculator, CheckCircle2, Building2 } from "lucide-react";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
@@ -46,6 +46,7 @@ export function HeroIllustration() {
       ref={containerRef}
       className="relative w-full max-w-5xl mx-auto mt-8 md:mt-12 flex flex-col md:block items-center gap-12 md:gap-0 md:h-[500px] z-10"
     >
+      {/* SVG Defs for Gradients */}
       <svg className="absolute w-0 h-0">
         <defs>
           <linearGradient id="tealBlue" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -154,6 +155,7 @@ export function HeroIllustration() {
         </>
       )}
 
+      {/* Node 4: Currency/Earning (Far Left) */}
       <motion.div
         ref={node4Ref}
         initial={{ opacity: 0, scale: 0.8 }}
@@ -193,7 +195,7 @@ export function HeroIllustration() {
             style={{ willChange: "stroke-dashoffset" }}
           />
         </svg>
-        <span className="text-xl md:text-3xl font-bold text-slate-800 relative z-10">
+        <span className="text-xl md:text-3xl font-work font-medium text-slate-800 relative z-10">
           ₹
         </span>
         <span className="text-[9px] md:text-[10px] text-slate-500 mt-1 relative z-10">
@@ -201,6 +203,7 @@ export function HeroIllustration() {
         </span>
       </motion.div>
 
+      {/* Node 1: Tax/Calculation Card (Mid Left Top) */}
       <motion.div
         ref={node1Ref}
         initial={{ opacity: 0, x: -20 }}
@@ -231,6 +234,7 @@ export function HeroIllustration() {
         </div>
       </motion.div>
 
+      {/* Node 2: Packaging/Compliance (Mid Left Bottom) */}
       <motion.div
         ref={node2Ref}
         initial={{ opacity: 0, x: -20 }}
@@ -296,6 +300,7 @@ export function HeroIllustration() {
         </div>
       </motion.div>
 
+      {/* Node 3: Growth/Chart (Right) */}
       <motion.div
         ref={node3Ref}
         initial={{ opacity: 0, x: 20 }}

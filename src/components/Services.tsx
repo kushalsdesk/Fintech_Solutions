@@ -101,65 +101,71 @@ function ServiceCard({ service }: { service: any }) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <div className="group relative bg-white rounded-[2rem] p-8 transition-transform duration-300 hover:-translate-y-2 flex flex-col h-full overflow-hidden border border-slate-100 shadow-sm">
-      {/* Fake cutout matching the section background, slightly larger to hide card's top-left border */}
-      <div className="absolute -top-[2px] -left-[2px] w-[104px] h-[104px] bg-slate-50 rounded-br-[2.5rem] border-b border-r border-slate-100 z-0">
+    <div className="group relative h-full transition-transform duration-300 hover:-translate-y-2">
+      <div className="relative bg-white rounded-[2rem] p-8 flex flex-col h-full overflow-hidden border border-slate-100 shadow-sm">
+
+        <div className="relative z-10 flex-grow flex flex-col">
+          {/* Header aligned to the right of the cutout */}
+          <div className="flex items-center min-h-[64px] ml-[84px] mb-6">
+            <h3 className="text-xl font-work font-medium text-slate-900 leading-tight">
+              {service.title}
+            </h3>
+          </div>
+
+          <p className="text-slate-500 text-[15px] leading-loose tracking-wide mb-8">
+            {service.description}
+          </p>
+        </div>
+
+        <div className="relative z-10 mt-auto flex justify-end">
+          <button
+            onClick={() => setIsExpanded(true)}
+            className="inline-flex items-center gap-2 text-sm font-semibold transition-colors text-teal-600 hover:opacity-80"
+          >
+            Read more <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Overlay for features */}
+        <div
+          className={`absolute inset-0 bg-white z-20 p-8 flex flex-col transition-transform duration-300 ease-in-out ${isExpanded ? "translate-y-0" : "translate-y-full"
+            }`}
+        >
+          <div className="flex items-start justify-between mb-6">
+            <div className="min-h-[64px] ml-[84px] flex items-center">
+              <h4 className="text-lg font-work font-medium text-slate-900">Key Deliverables</h4>
+            </div>
+            <button
+              onClick={() => setIsExpanded(false)}
+              className="p-2 bg-slate-50 text-slate-500 hover:text-slate-900 rounded-full transition-colors mt-2"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <ul className="space-y-4 flex-grow overflow-y-auto pr-2">
+            {service.features.map((feature: string, i: number) => (
+              <li key={i} className="flex items-start gap-3">
+                <div className="w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0 mt-2" />
+                <span className="text-slate-600 text-[15px] leading-relaxed tracking-wide">{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Fake cutout matching the section background, placed OUTSIDE the overflow-hidden card */}
+      <div className="absolute -top-[1px] -left-[1px] w-[104px] h-[104px] bg-slate-50 rounded-br-[2.5rem] border-b border-r border-slate-100 z-30 pointer-events-none">
+
         {/* Engraved Track (Teal Gradient) */}
-        <div className="absolute top-4 left-4 w-[72px] h-[72px] bg-gradient-to-br from-teal-100/60 to-slate-200/60 rounded-full shadow-inner border border-slate-200/50 p-1.5 flex items-center justify-center">
+        <div className="absolute top-4 left-4 w-[72px] h-[72px] bg-gradient-to-br from-teal-100/60 to-slate-200/60 rounded-full shadow-inner border border-slate-200/50 p-1.5 flex items-center justify-center pointer-events-auto">
+
           {/* White Island */}
           <div className="w-full h-full bg-white rounded-full shadow-sm flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
             {service.icon}
           </div>
-        </div>
-      </div>
 
-      <div className="relative z-10 flex-grow flex flex-col">
-        {/* Header aligned to the right of the cutout */}
-        <div className="flex items-center min-h-[64px] ml-[84px] mb-6">
-          <h3 className="text-xl font-bold text-slate-900 leading-tight">
-            {service.title}
-          </h3>
         </div>
 
-        <p className="text-slate-500 text-[15px] leading-loose tracking-wide mb-8">
-          {service.description}
-        </p>
-      </div>
-
-      <div className="relative z-10 mt-auto flex justify-end">
-        <button
-          onClick={() => setIsExpanded(true)}
-          className="inline-flex items-center gap-2 text-sm font-semibold transition-colors text-teal-600 hover:opacity-80"
-        >
-          Read more <ArrowRight className="w-4 h-4" />
-        </button>
-      </div>
-
-      {/* Overlay for features */}
-      <div
-        className={`absolute inset-0 bg-white z-20 p-8 flex flex-col transition-transform duration-300 ease-in-out ${
-          isExpanded ? "translate-y-0" : "translate-y-full"
-        }`}
-      >
-        <div className="flex items-center justify-between mb-6">
-          <h4 className="text-lg font-bold text-slate-900">Key Deliverables</h4>
-          <button
-            onClick={() => setIsExpanded(false)}
-            className="p-2 bg-slate-50 text-slate-500 hover:text-slate-900 rounded-full transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-        <ul className="space-y-4 flex-grow overflow-y-auto pr-2">
-          {service.features.map((feature: string, i: number) => (
-            <li key={i} className="flex items-start gap-3">
-              <div className="w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0 mt-2" />
-              <span className="text-slate-600 text-[15px] leading-relaxed tracking-wide">
-                {feature}
-              </span>
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
   );
@@ -167,13 +173,10 @@ function ServiceCard({ service }: { service: any }) {
 
 export function Services() {
   return (
-    <section
-      id="services"
-      className="py-24 md:py-32 px-6 relative z-10 bg-slate-50"
-    >
+    <section id="services" className="py-24 md:py-32 px-6 relative z-10 bg-slate-50">
       <div className="max-w-7xl mx-auto">
         <div className="mb-16 md:mb-24 text-center">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6 text-slate-900">
+          <h2 className="text-3xl md:text-5xl font-work font-semibold mb-6 text-slate-900">
             Everything you need to scale
           </h2>
           <p className="text-slate-500 text-lg md:text-xl max-w-2xl mx-auto font-light">

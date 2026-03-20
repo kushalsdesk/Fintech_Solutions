@@ -110,7 +110,7 @@ export function Pricing() {
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
         <div className="mb-12 text-center">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6 text-slate-900">
+          <h2 className="text-3xl md:text-5xl font-work font-semibold mb-6 text-slate-900">
             Transparent Pricing
           </h2>
           <p className="text-slate-500 text-lg md:text-xl max-w-2xl mx-auto font-light">
@@ -128,7 +128,7 @@ export function Pricing() {
             />
             <button
               onClick={() => setIsYearly(false)}
-              className={`relative z-10 px-8 py-2.5 text-sm font-bold rounded-full transition-colors duration-300 ${!isYearly
+              className={`relative z-10 px-8 py-2.5 text-sm font-semibold rounded-full transition-colors duration-300 ${!isYearly
                 ? "text-slate-900"
                 : "text-slate-500 hover:text-slate-700"
                 }`}
@@ -137,7 +137,7 @@ export function Pricing() {
             </button>
             <button
               onClick={() => setIsYearly(true)}
-              className={`relative z-10 px-8 py-2.5 text-sm font-bold rounded-full transition-colors duration-300 flex items-center justify-center ${isYearly
+              className={`relative z-10 px-8 py-2.5 text-sm font-semibold rounded-full transition-colors duration-300 flex items-center justify-center ${isYearly
                 ? "text-slate-900"
                 : "text-slate-500 hover:text-slate-700"
                 }`}
@@ -200,7 +200,7 @@ export function Pricing() {
 
                   {/* Badge */}
                   <div
-                    className={`text-[10px] font-bold px-3 py-1.5 rounded-full w-fit mb-6 tracking-widest uppercase ${isMiddle
+                    className={`text-[10px] font-semibold px-3 py-1.5 rounded-full w-fit mb-6 tracking-widest uppercase ${isMiddle
                       ? "bg-teal-100 text-teal-700"
                       : "bg-slate-100 text-slate-700"
                       }`}
@@ -249,7 +249,7 @@ export function Pricing() {
                   {/* Footer CTA */}
                   <div className="mt-auto pt-6 border-t border-slate-200/60 flex items-center justify-between relative z-10">
                     <span
-                      className={`text-sm font-bold transition-colors text-slate-900 lg:group-hover:text-teal-600 ${!isMiddle ? "text-teal-600 lg:text-slate-900" : ""
+                      className={`text-sm font-semibold transition-colors text-slate-900 lg:group-hover:text-teal-600 ${!isMiddle ? "text-teal-600 lg:text-slate-900" : ""
                         }`}
                     >
                       Get started
@@ -275,7 +275,7 @@ export function Pricing() {
         >
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
             <div>
-              <h3 className="text-2xl font-bold mb-2 text-slate-900">
+              <h3 className="text-2xl font-work font-semibold mb-2 text-slate-900">
                 One-Time Services
               </h3>
               <p className="text-slate-500 text-sm">
