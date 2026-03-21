@@ -79,12 +79,7 @@ export function TargetMarket() {
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5 }}
-          >
+          <div>
             <h2 className="text-3xl md:text-5xl font-work font-semibold mb-6 text-slate-900">
               We Served & got Loved{" "}
               <Heart className="w-10 h-10 inline-block fill-red-500 text-red-500 animate-pulse align-middle" />
@@ -139,64 +134,43 @@ export function TargetMarket() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.8 }}
+          <div
             className="relative h-[500px] rounded-3xl overflow-hidden glass-card border border-slate-200 shadow-2xl shadow-slate-200/50"
           >
             <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent z-10"></div>
 
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={currentIndex}
-                src={carouselItems[currentIndex].image}
-                alt="Business professionals"
-                initial={{ opacity: 0, scale: 1.05 }}
-                animate={{ opacity: 0.9, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.8, ease: "easeInOut" }}
-                className="absolute inset-0 w-full h-full object-cover mix-blend-multiply"
-                referrerPolicy="no-referrer"
-              />
-            </AnimatePresence>
+            <img
+              key={currentIndex}
+              src={carouselItems[currentIndex].image}
+              alt="Business professionals"
+              className="absolute inset-0 w-full h-full object-cover"
+              referrerPolicy="no-referrer"
+            />
 
             <div className="absolute bottom-0 left-0 right-0 p-8 z-20">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentIndex}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
-                  className="bg-white/90 backdrop-blur-md px-6 py-5 rounded-2xl border border-white/20 inline-block shadow-lg"
-                >
-                  <p className="text-sm font-medium text-slate-500 mb-1">
-                    {carouselItems[currentIndex].badgeTitle}
-                  </p>
-                  <p className="text-3xl font-work font-semibold text-slate-900">
-                    {carouselItems[currentIndex].badgeValue}{" "}
-                    <span className="text-lg font-medium text-slate-500">
-                      {carouselItems[currentIndex].badgeSubtitle}
-                    </span>
-                  </p>
-                </motion.div>
-              </AnimatePresence>
+              <div
+                key={currentIndex}
+                className="bg-white/90 backdrop-blur-md px-6 py-5 rounded-2xl border border-white/20 inline-block shadow-lg"
+              >
+                <p className="text-sm font-medium text-slate-500 mb-1">
+                  {carouselItems[currentIndex].badgeTitle}
+                </p>
+                <p className="text-3xl font-work font-semibold text-slate-900">
+                  {carouselItems[currentIndex].badgeValue}{" "}
+                  <span className="text-lg font-medium text-slate-500">
+                    {carouselItems[currentIndex].badgeSubtitle}
+                  </span>
+                </p>
+              </div>
             </div>
 
-            {/* Carousel Indicators Removed */}
-          </motion.div>
+          </div>
         </div>
 
         {/* FAQ Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.5 }}
+        <div
           className="mt-32 max-w-3xl mx-auto w-full"
         >
           <div className="text-center mb-12">
@@ -236,7 +210,7 @@ export function TargetMarket() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

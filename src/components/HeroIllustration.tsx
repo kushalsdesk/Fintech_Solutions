@@ -11,6 +11,7 @@ export function HeroIllustration() {
   const node4Ref = useRef<HTMLDivElement>(null); // Earning
   const hubRef = useRef<HTMLDivElement>(null); // Center Hub
 
+  // CountUp logic for Calculated Node
   const count = useMotionValue(0);
   const displayCount = useTransform(count, (v) => v.toFixed(2));
   const [isMobile, setIsMobile] = useState(false);
@@ -23,20 +24,21 @@ export function HeroIllustration() {
   }, []);
 
   useEffect(() => {
-    const controls = animate(count, [4.25, 3.68, 2.44, 5.72, 7.79, 6.56, 4.88], {
-      duration: 6,
-      times: [0, 0.16, 0.33, 0.5, 0.66, 0.83, 1],
+    const controls = animate(count, [0, 4.25, 3.68, 2.44, 5.72, 7.79, 6.56, 4.88], {
+      duration: 4,
+      times: [0, 0.14, 0.28, 0.42, 0.57, 0.71, 0.85, 1],
       ease: "easeInOut",
-      repeat: Infinity,
     });
     return controls.stop;
   }, [count]);
 
+  // Shimmer effect for skeleton loaders
   const Shimmer = () => (
     <motion.div
       className="absolute inset-0 z-10 bg-gradient-to-r from-transparent via-white/60 to-transparent"
-      animate={{ x: ["-100%", "200%", "200%", "-100%"] }}
-      transition={{ duration: 6, times: [0, 0.4, 0.6, 1], repeat: Infinity, ease: "easeInOut" }}
+      initial={{ x: "-100%" }}
+      animate={{ x: "200%" }}
+      transition={{ duration: 1.5, ease: "easeInOut", delay: 0.5 }}
       style={{ willChange: "transform" }}
     />
   );
@@ -63,46 +65,14 @@ export function HeroIllustration() {
           <AnimatedBeam
             containerRef={containerRef}
             fromRef={node4Ref}
-            toRef={node1Ref}
-            isStraight={true}
-            pathColor="#e2e8f0"
-            pathOpacity={0.5}
-            gradientStartColor="#0d9488"
-            gradientStopColor="#2563eb"
-            duration={4}
-          />
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={node1Ref}
-            toRef={node2Ref}
-            isStraight={true}
-            pathColor="#e2e8f0"
-            pathOpacity={0.5}
-            gradientStartColor="#0d9488"
-            gradientStopColor="#2563eb"
-            duration={4}
-          />
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={node2Ref}
-            toRef={hubRef}
-            isStraight={true}
-            pathColor="#e2e8f0"
-            pathOpacity={0.5}
-            gradientStartColor="#0d9488"
-            gradientStopColor="#2563eb"
-            duration={4}
-          />
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={hubRef}
             toRef={node3Ref}
             isStraight={true}
             pathColor="#e2e8f0"
             pathOpacity={0.5}
-            gradientStartColor="#2563eb"
+            gradientStartColor="#0d9488"
             gradientStopColor="#10b981"
-            duration={4}
+            duration={20}
+            delay={10}
           />
         </>
       ) : (
@@ -185,12 +155,11 @@ export function HeroIllustration() {
             strokeLinecap="round"
             strokeDasharray="289"
             strokeDashoffset="289"
-            animate={{ strokeDashoffset: [289, 40, 40, 289] }}
+            animate={{ strokeDashoffset: 40 }}
             transition={{
-              duration: 6,
-              times: [0, 0.4, 0.6, 1],
-              ease: "easeInOut",
-              repeat: Infinity,
+              duration: 2,
+              ease: "easeOut",
+              delay: 0.5,
             }}
             style={{ willChange: "stroke-dashoffset" }}
           />
@@ -275,25 +244,27 @@ export function HeroIllustration() {
           className="absolute inset-0 rounded-2xl md:rounded-[32px] border-2 border-teal-400/50"
           animate={{ scale: [1, 1.5], opacity: [1, 0] }}
           transition={{
-            duration: 3,
+            duration: isMobile ? 8 : 3,
             repeat: Infinity,
             ease: "easeOut",
             delay: 0,
           }}
           style={{ willChange: "transform, opacity" }}
         />
-        {/* Ripple 2 */}
-        <motion.div
-          className="absolute inset-0 rounded-2xl md:rounded-[32px] border-2 border-teal-400/50"
-          animate={{ scale: [1, 1.5], opacity: [1, 0] }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            ease: "easeOut",
-            delay: 1.5,
-          }}
-          style={{ willChange: "transform, opacity" }}
-        />
+        {/* Ripple 2 (Desktop Only) */}
+        {!isMobile && (
+          <motion.div
+            className="absolute inset-0 rounded-2xl md:rounded-[32px] border-2 border-teal-400/50"
+            animate={{ scale: [1, 1.5], opacity: [1, 0] }}
+            transition={{
+              duration: 3,
+              repeat: Infinity,
+              ease: "easeOut",
+              delay: 1.5,
+            }}
+            style={{ willChange: "transform, opacity" }}
+          />
+        )}
         <div className="w-[52px] h-[52px] md:w-[60px] md:h-[60px] bg-teal-50/80 rounded-xl md:rounded-2xl flex items-center justify-center relative z-10">
           <div className="absolute inset-0 bg-teal-400/20 blur-xl rounded-full"></div>
           <Building2 className="w-5 h-5 md:w-8 md:h-8 text-teal-600 relative z-10" />
@@ -316,23 +287,27 @@ export function HeroIllustration() {
               stroke="url(#tealBlue)"
               strokeWidth="3"
               strokeLinecap="round"
-              animate={{ pathLength: [0, 1, 1, 0] }}
-              transition={{ duration: 6, times: [0, 0.4, 0.6, 1], ease: "easeInOut", repeat: Infinity }}
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 2, ease: "easeOut", delay: 0.5 }}
             />
             <motion.circle
               cx="100" cy="0" r="4" fill="#2563eb"
-              animate={{ scale: [0, 0, 1, 1, 0, 0], opacity: [0, 0, 1, 1, 0, 0] }}
-              transition={{ duration: 6, times: [0, 0.35, 0.4, 0.6, 0.65, 1], repeat: Infinity }}
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.5, delay: 2.3 }}
             />
             <motion.circle
               cx="70" cy="10" r="3" fill="#0d9488"
-              animate={{ scale: [0, 0, 1, 1, 0, 0], opacity: [0, 0, 1, 1, 0, 0] }}
-              transition={{ duration: 6, times: [0, 0.25, 0.3, 0.7, 0.75, 1], repeat: Infinity }}
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.5, delay: 1.7 }}
             />
             <motion.circle
               cx="40" cy="20" r="3" fill="#0d9488"
-              animate={{ scale: [0, 0, 1, 1, 0, 0], opacity: [0, 0, 1, 1, 0, 0] }}
-              transition={{ duration: 6, times: [0, 0.15, 0.2, 0.8, 0.85, 1], repeat: Infinity }}
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.5, delay: 1.1 }}
             />
           </svg>
         </div>

@@ -162,13 +162,8 @@ export function Pricing() {
             const isRight = index === 2;
 
             return (
-              <motion.div
+              <div
                 key={pkg.name}
-                custom={index}
-                variants={cardVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
                 className={`relative w-full max-w-sm p-8 md:p-10 rounded-[2rem] transition-all duration-500 flex flex-col cursor-pointer transform-gpu bg-white border
                   ${isMiddle
                     ? "z-20 border-slate-200 shadow-2xl lg:scale-105 lg:mx-2 shadow-[0_0_40px_rgba(20,184,166,0.25)] border-teal-200"
@@ -260,17 +255,13 @@ export function Pricing() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
 
         {/* One-Time Services */}
-        <motion.div
-          variants={sectionVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+        <div
           className="glass-card p-8 md:p-12 bg-white/60 backdrop-blur-xl border border-slate-200 rounded-[2rem] shadow-xl shadow-slate-200/50"
         >
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
@@ -299,7 +290,7 @@ export function Pricing() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

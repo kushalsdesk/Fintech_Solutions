@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import {
   Calculator,
   Landmark,
@@ -97,11 +97,11 @@ const services = [
   },
 ];
 
-function ServiceCard({ service }: { service: any }) {
+const ServiceCard: React.FC<{ service: any }> = ({ service }) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <div className="group relative h-full transition-transform duration-300 hover:-translate-y-2">
+    <div className="group relative h-full">
       <div className="relative bg-white rounded-[2rem] p-8 flex flex-col h-full overflow-hidden border border-slate-100 shadow-sm">
 
         <div className="relative z-10 flex-grow flex flex-col">
