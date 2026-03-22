@@ -80,6 +80,8 @@ const oneTimeServices = [
   { name: "MSME Registration", price: "₹500 – ₹1,200" },
   { name: "PAN / TAN", price: "₹300 – ₹800" },
   { name: "Trade License", price: "₹1,500 – ₹5,000" },
+  { name: "Digital Signature Certificate", price: "₹1,500 – ₹3,000" },
+  { name: "Import-Export Code", price: "₹2,000 – ₹5,500" },
   { name: "Business Website", price: "₹8,000 – ₹25,000" },
   { name: "E-commerce Website", price: "₹20,000 – ₹60,000" },
   { name: "Landing Page", price: "₹4,000 – ₹8,000" },
@@ -101,6 +103,15 @@ const sectionVariant = {
 
 export function Pricing() {
   const [isYearly, setIsYearly] = useState(false);
+  const [isAnimatingPrice, setIsAnimatingPrice] = useState(false);
+
+  useEffect(() => {
+    setIsAnimatingPrice(true);
+    const timer = setTimeout(() => {
+      setIsAnimatingPrice(false);
+    }, 600); // matches the 0.6s duration of AnimatedPrice
+    return () => clearTimeout(timer);
+  }, [isYearly]);
 
   return (
     <section
@@ -204,14 +215,19 @@ export function Pricing() {
                   </div>
 
                   {/* Price */}
-                  <div className="mb-6 flex items-start">
-                    <span className="text-2xl font-semibold mt-1.5 mr-1 text-slate-500">
-                      ₹
-                    </span>
-                    <span className="text-6xl font-extrabold tracking-tight text-slate-900">
-                      <AnimatedPrice
-                        value={isYearly ? pkg.yearlyPrice : pkg.monthlyPrice}
-                      />
+                  <div className="mb-6 flex items-start flex-wrap md:flex-nowrap gap-2">
+                    <div className="flex items-start shrink-0">
+                      <span className="text-2xl font-semibold mt-1.5 mr-1 text-slate-500">
+                        ₹
+                      </span>
+                      <span className="text-6xl md:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-900">
+                        <AnimatedPrice
+                          value={isYearly ? pkg.yearlyPrice : pkg.monthlyPrice}
+                        />
+                      </span>
+                    </div>
+                    <span className={`mt-2 text-[10px] font-bold px-2 py-1 rounded-md bg-teal-50 text-teal-600 border border-teal-100 self-start shrink-0 transition-opacity duration-300 ${isAnimatingPrice ? "opacity-0" : "opacity-100"}`}>
+                      +18% GST
                     </span>
                   </div>
 
@@ -242,18 +258,25 @@ export function Pricing() {
                   </ul>
 
                   {/* Footer CTA */}
-                  <div className="mt-auto pt-6 border-t border-slate-200/60 flex items-center justify-between relative z-10">
+                  <a
+                    href={`https://wa.me/918348409668?text=${encodeURIComponent(
+                      `Hello, I'm interested in the ${pkg.name} (${isYearly ? "Yearly" : "Monthly"}) plan.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto pt-6 border-t border-slate-200/60 flex items-center justify-between relative z-10 group/btn"
+                  >
                     <span
                       className={`text-sm font-semibold transition-colors text-slate-900 lg:group-hover:text-teal-600 ${!isMiddle ? "text-teal-600 lg:text-slate-900" : ""
                         }`}
                     >
                       Get started
                     </span>
-                    <div className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 overflow-hidden relative bg-teal-50 lg:bg-slate-50 lg:group-hover:bg-teal-50">
+                    <div className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 overflow-hidden relative bg-teal-50 lg:bg-slate-50 lg:group-hover:bg-teal-50 group-hover/btn:bg-teal-100">
                       <ArrowRight className="w-4 h-4 absolute transition-all duration-300 translate-x-0 opacity-100 lg:-translate-x-8 lg:opacity-0 lg:group-hover:translate-x-0 lg:group-hover:opacity-100 text-teal-600" />
                       <ArrowRight className="w-4 h-4 absolute transition-all duration-300 translate-x-8 opacity-0 lg:translate-x-0 lg:opacity-100 lg:group-hover:translate-x-8 lg:group-hover:opacity-0 text-slate-400" />
                     </div>
-                  </div>
+                  </a>
                 </div>
               </div>
             );

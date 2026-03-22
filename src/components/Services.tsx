@@ -104,9 +104,9 @@ const ServiceCard: React.FC<{ service: any }> = ({ service }) => {
     <div className="group relative h-full">
       <div className="relative bg-white rounded-[2rem] p-8 flex flex-col h-full overflow-hidden border border-slate-100 shadow-sm">
 
-        <div className="relative z-10 flex-grow flex flex-col">
+        <div className="relative z-10 flex grow flex-col">
           {/* Header aligned to the right of the cutout */}
-          <div className="flex items-center min-h-[64px] ml-[84px] mb-6">
+          <div className="flex items-center min-h-[64px] ml-21 mb-6">
             <h3 className="text-xl font-work font-medium text-slate-900 leading-tight">
               {service.title}
             </h3>
@@ -132,7 +132,7 @@ const ServiceCard: React.FC<{ service: any }> = ({ service }) => {
             }`}
         >
           <div className="flex items-start justify-between mb-6">
-            <div className="min-h-[64px] ml-[84px] flex items-center">
+            <div className="min-h-[64px] ml-21 flex items-center">
               <h4 className="text-lg font-work font-medium text-slate-900">Key Deliverables</h4>
             </div>
             <button
