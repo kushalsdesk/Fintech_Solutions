@@ -5,10 +5,9 @@ import { AuroraText } from "@/components/ui/aurora-text";
 
 export function Hero() {
   return (
-    <section className="relative pt-24 pb-16 md:pt-20 md:pb-24 overflow-hidden flex flex-col items-center justify-center text-center px-6">
+    <section className="relative pt-24 pb-16 md:pt-20 md:pb-24 overflow-hidden flex flex-col items-center justify-center text-center px-6 bg-transparent">
       {/* Full Section Background */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-50"></div>
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1000px] bg-[radial-gradient(circle_at_top,rgba(45,212,191,0.15)_0%,rgba(59,130,246,0.05)_40%,transparent_70%)]"></div>
       </div>
 

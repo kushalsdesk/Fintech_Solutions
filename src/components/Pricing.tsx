@@ -116,7 +116,7 @@ export function Pricing() {
   return (
     <section
       id="pricing"
-      className="py-32 px-6 relative z-10 bg-slate-50 overflow-hidden"
+      className="py-32 px-6 relative z-10 bg-transparent overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         {/* Heading */}

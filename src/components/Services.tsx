@@ -104,9 +104,9 @@ const ServiceCard: React.FC<{ service: any }> = ({ service }) => {
     <div className="group relative h-full">
       <div className="relative bg-white rounded-[2rem] p-8 flex flex-col h-full overflow-hidden border border-slate-100 shadow-sm">
 
-        <div className="relative z-10 flex grow flex-col">
+        <div className="relative z-10 flex-grow flex flex-col">
           {/* Header aligned to the right of the cutout */}
-          <div className="flex items-center min-h-[64px] ml-21 mb-6">
+          <div className="flex items-center min-h-[64px] ml-[84px] mb-6">
             <h3 className="text-xl font-work font-medium text-slate-900 leading-tight">
               {service.title}
             </h3>
@@ -132,7 +132,7 @@ const ServiceCard: React.FC<{ service: any }> = ({ service }) => {
             }`}
         >
           <div className="flex items-start justify-between mb-6">
-            <div className="min-h-[64px] ml-21 flex items-center">
+            <div className="min-h-[64px] ml-[84px] flex items-center">
               <h4 className="text-lg font-work font-medium text-slate-900">Key Deliverables</h4>
             </div>
             <button
@@ -154,7 +154,7 @@ const ServiceCard: React.FC<{ service: any }> = ({ service }) => {
       </div>
 
       {/* Fake cutout matching the section background, placed OUTSIDE the overflow-hidden card */}
-      <div className="absolute -top-[1px] -left-[1px] w-[104px] h-[104px] bg-slate-50 rounded-br-[2.5rem] border-b border-r border-slate-100 z-30 pointer-events-none">
+      <div className="absolute -top-[1px] -left-[1px] w-[104px] h-[104px] bg-white/40 backdrop-blur-md rounded-br-[2.5rem] border-b border-r border-slate-100 z-30 pointer-events-none">
 
         {/* Engraved Track (Teal Gradient) */}
         <div className="absolute top-4 left-4 w-[72px] h-[72px] bg-gradient-to-br from-teal-100/60 to-slate-200/60 rounded-full shadow-inner border border-slate-200/50 p-1.5 flex items-center justify-center pointer-events-auto">
@@ -173,7 +173,7 @@ const ServiceCard: React.FC<{ service: any }> = ({ service }) => {
 
 export function Services() {
   return (
-    <section id="services" className="py-24 md:py-32 px-6 relative z-10 bg-slate-50">
+    <section id="services" className="py-24 md:py-32 px-6 relative z-10 bg-transparent">
       <div className="max-w-7xl mx-auto">
         <div className="mb-16 md:mb-24 text-center">
           <h2 className="text-3xl md:text-5xl font-work font-semibold mb-6 text-slate-900">
