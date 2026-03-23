@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Building2, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
 export function Navbar() {
@@ -9,9 +9,7 @@ export function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-x-0 border-t-0">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center shadow-sm">
-            <Building2 className="w-5 h-5 text-white" />
-          </div>
+          <img src="/fintech.png" alt="FinTech Solutions Logo" className="w-8 h-8 object-contain" />
           <span className="font-work font-semibold text-xl tracking-tight text-slate-900">
             FinTech Solutions
           </span>

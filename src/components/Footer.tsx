@@ -1,5 +1,4 @@
 import {
-  Building2,
   Mail,
   Phone,
   MapPin,
@@ -12,9 +11,7 @@ export function Footer() {
         <div className="flex flex-col lg:flex-row lg:justify-around gap-12 mb-16">
           <div className="max-w-sm">
             <div className="flex items-center gap-2 mb-6">
-              <div className="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center shadow-sm">
-                <Building2 className="w-5 h-5 text-white" />
-              </div>
+              <img src="/fintech.png" alt="FinTech Solutions Logo" className="w-8 h-8 object-contain" />
               <span className="font-work font-semibold text-xl tracking-tight text-slate-900">
                 FinTech Solutions
               </span>
@@ -24,25 +21,19 @@ export function Footer() {
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <a
-                href="#"
+                href="https://www.facebook.com/profile.php?id=61580778479631" target="_blank"
                 className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center hover:bg-slate-100 hover:border-slate-300 transition-colors shadow-sm text-slate-600"
               >
                 <img src="/social/meta.svg" alt="Meta" className="w-4 h-4" />
               </a>
               <a
-                href="#"
+                href="https://www.instagram.com/fintech_sol26?igsh=cjNrM3ZydTVsZnd0" target="_blank"
                 className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center hover:bg-slate-100 hover:border-slate-300 transition-colors shadow-sm text-slate-600"
               >
                 <img src="/social/instagram.svg" alt="Instagram" className="w-4 h-4" />
               </a>
               <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center hover:bg-slate-100 hover:border-slate-300 transition-colors shadow-sm text-slate-600"
-              >
-                <img src="/social/x.svg" alt="X" className="w-4 h-4" />
-              </a>
-              <a
-                href="#"
+                href="https://wa.me/918348409668" target="_blank"
                 className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center hover:bg-slate-100 hover:border-slate-300 transition-colors shadow-sm text-slate-600"
               >
                 <img src="/social/whatsapp.svg" alt="WhatsApp" className="w-4 h-4" />
@@ -52,6 +43,14 @@ export function Footer() {
                 className="h-10 px-5 rounded-full bg-teal-600 text-white text-sm font-medium flex items-center justify-center hover:bg-teal-700 transition-colors shadow-sm ml-2"
               >
                 About Us
+              </a>
+              <a
+                href="https://cleartax.in/gst-number-search/19CLTPC2930D1Z5"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-10 px-5 rounded-full bg-teal-600 text-white text-sm font-medium flex items-center justify-center hover:bg-teal-700 transition-colors shadow-sm ml-2"
+              >
+                GSTIN: 19CLTPC2930D1Z5
               </a>
             </div>
           </div>
@@ -67,11 +66,17 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 shrink-0 text-teal-600" />
-                <span>+91 98765 43210</span>
+                <span>
+                  <a href="tel:+918348409668" className="hover:text-teal-600 transition-colors">8348409668</a>
+                  {" / "}
+                  <a href="tel:+919851246820" className="hover:text-teal-600 transition-colors">9851246820</a>
+                </span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 shrink-0 text-teal-600" />
-                <span>hello@fintechsolutions.in</span>
+                <a href="mailto:fintechsolutions26@gmail.com" className="hover:text-teal-600 transition-colors">
+                  fintechsolutions26@gmail.com
+                </a>
               </li>
             </ul>
           </div>

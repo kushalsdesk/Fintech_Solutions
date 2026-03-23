@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from "react";
 import { motion, useMotionValue, useTransform, animate } from "framer-motion";
-import { Calculator, CheckCircle2, Building2 } from "lucide-react";
+import { Calculator, CheckCircle2 } from "lucide-react";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
 
 export function HeroIllustration() {
@@ -71,8 +71,7 @@ export function HeroIllustration() {
             pathOpacity={0.5}
             gradientStartColor="#0d9488"
             gradientStopColor="#10b981"
-            duration={20}
-            delay={10}
+            duration={15}
           />
         </>
       ) : (
@@ -265,9 +264,9 @@ export function HeroIllustration() {
             style={{ willChange: "transform, opacity" }}
           />
         )}
-        <div className="w-[52px] h-[52px] md:w-[60px] md:h-[60px] bg-teal-50/80 rounded-xl md:rounded-2xl flex items-center justify-center relative z-10">
+        <div className="w-[65px] h-[65px] md:w-[75px] md:h-[75px] bg-white/80 rounded-xl md:rounded-2xl flex items-center justify-center relative z-10 p-2">
           <div className="absolute inset-0 bg-teal-400/20 blur-xl rounded-full"></div>
-          <Building2 className="w-5 h-5 md:w-8 md:h-8 text-teal-600 relative z-10" />
+          <img src="/fintech.png" alt="Logo" className="w-full h-full object-contain relative z-10" />
         </div>
       </motion.div>
 
