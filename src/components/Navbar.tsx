@@ -28,7 +28,7 @@ export function Navbar() {
           <Link to="/" hash="clients" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
             Clients
           </Link>
-          <Link to="/about/#about" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
+          <Link to="/about" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
             About Us
           </Link>
           <ThemeToggle />
