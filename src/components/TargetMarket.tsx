@@ -68,41 +68,41 @@ export function TargetMarket() {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % carouselItems.length);
-    }, 4000); // Rotate every 4 seconds
+    }, 4000);
     return () => clearInterval(timer);
   }, []);
 
   return (
     <section
       id="clients"
-      className="py-32 px-6 relative z-10 border-t border-slate-100 bg-white"
+      className="py-32 px-6 relative z-10 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           <div>
-            <h2 className="text-3xl md:text-5xl font-work font-semibold mb-6 text-slate-900">
+            <h2 className="text-3xl md:text-5xl font-work font-semibold mb-6 text-slate-900 dark:text-white">
               We Served & got Loved{" "}
               <Heart className="w-10 h-10 inline-block fill-red-500 text-red-500 animate-pulse align-middle" />
             </h2>
-            <p className="text-slate-500 text-lg md:text-xl font-light mb-12 leading-relaxed">
+            <p className="text-slate-500 dark:text-slate-400 text-lg md:text-xl font-light mb-12 leading-relaxed">
               From local shops to growing tech startups, we provide tailored
               financial and digital solutions to help you scale efficiently.
             </p>
 
             <div className="space-y-10">
               <div className="flex items-start gap-5">
-                <div className="w-12 h-12 rounded-2xl bg-teal-50 flex items-center justify-center shrink-0 border border-teal-100 text-teal-600 shadow-sm">
+                <div className="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-teal-900/30 flex items-center justify-center shrink-0 border border-teal-100 dark:border-teal-800 text-teal-600 dark:text-teal-400 shadow-sm">
                   <Users2 className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-work font-medium mb-4 text-slate-900">
+                  <h3 className="text-xl font-work font-medium mb-4 text-slate-900 dark:text-white">
                     Industries
                   </h3>
                   <div className="flex flex-wrap gap-2.5">
                     {markets.map((market, i) => (
                       <span
                         key={i}
-                        className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-50 text-slate-600 border border-slate-200 hover:border-teal-200 hover:bg-teal-50 transition-colors cursor-default"
+                        className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-200 dark:hover:border-teal-800 hover:bg-teal-50 dark:hover:bg-teal-900/30 transition-colors cursor-default"
                       >
                         {market}
                       </span>
@@ -112,21 +112,21 @@ export function TargetMarket() {
               </div>
 
               <div className="flex items-start gap-5">
-                <div className="w-12 h-12 rounded-2xl bg-rose-50 flex items-center justify-center shrink-0 border border-rose-100 text-rose-600 shadow-sm">
+                <div className="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-900/30 flex items-center justify-center shrink-0 border border-rose-100 dark:border-rose-800 text-rose-600 dark:text-rose-400 shadow-sm">
                   <MessageSquareHeart className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-work font-medium mb-4 text-slate-900">
+                  <h3 className="text-xl font-work font-medium mb-4 text-slate-900 dark:text-white">
                     Reviews & Feedback
                   </h3>
                   <div className="flex flex-wrap gap-3">
                     {reviews.map((review, i) => (
                       <div
                         key={i}
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-full bg-slate-50 border border-slate-200 shadow-sm hover:border-rose-200 hover:bg-rose-50/50 transition-colors cursor-default"
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-rose-200 dark:hover:border-rose-800 hover:bg-rose-50/50 dark:hover:bg-rose-900/30 transition-colors cursor-default"
                       >
-                        <span className="text-xs font-medium text-slate-700">
-                          "{review.text}" <span className="text-slate-400 ml-1">- {review.name}</span>
+                        <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                          "{review.text}" <span className="text-slate-400 dark:text-slate-500 ml-1">- {review.name}</span>
                         </span>
                       </div>
                     ))}
@@ -137,35 +137,48 @@ export function TargetMarket() {
           </div>
 
           <div
-            className="relative h-[500px] rounded-3xl overflow-hidden glass-card border border-slate-200 shadow-2xl shadow-slate-200/50"
+            className="relative h-[500px] rounded-3xl overflow-hidden glass-card border border-slate-200 dark:border-slate-800 shadow-2xl shadow-slate-200/50 dark:shadow-none"
           >
             <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent z-10"></div>
 
-            <img
-              key={currentIndex}
-              src={carouselItems[currentIndex].image}
-              alt="Business professionals"
-              className="absolute inset-0 w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={currentIndex}
+                src={carouselItems[currentIndex].image}
+                alt="Business professionals"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.8, ease: "easeInOut" }}
+                className="absolute inset-0 w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+            </AnimatePresence>
 
             <div className="absolute bottom-0 left-0 right-0 p-8 z-20">
-              <div
-                key={currentIndex}
-                className="bg-white/90 backdrop-blur-md px-6 py-5 rounded-2xl border border-white/20 inline-block shadow-lg"
-              >
-                <p className="text-sm font-medium text-slate-500 mb-1">
-                  {carouselItems[currentIndex].badgeTitle}
-                </p>
-                <p className="text-3xl font-work font-semibold text-slate-900">
-                  {carouselItems[currentIndex].badgeValue}{" "}
-                  <span className="text-lg font-medium text-slate-500">
-                    {carouselItems[currentIndex].badgeSubtitle}
-                  </span>
-                </p>
-              </div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentIndex}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5, ease: "easeOut" }}
+                  className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-6 py-5 rounded-2xl border border-white/20 dark:border-slate-700/50 inline-block shadow-lg"
+                >
+                  <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">
+                    {carouselItems[currentIndex].badgeTitle}
+                  </p>
+                  <p className="text-3xl font-work font-semibold text-slate-900 dark:text-white">
+                    {carouselItems[currentIndex].badgeValue}{" "}
+                    <span className="text-lg font-medium text-slate-500 dark:text-slate-400">
+                      {carouselItems[currentIndex].badgeSubtitle}
+                    </span>
+                  </p>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
+            {/* Carousel Indicators Removed */}
           </div>
         </div>
 
@@ -174,23 +187,23 @@ export function TargetMarket() {
           className="mt-32 max-w-3xl mx-auto w-full"
         >
           <div className="text-center mb-12">
-            <h3 className="text-2xl md:text-4xl font-work font-semibold text-slate-900 mb-4">Frequently Asked Questions</h3>
-            <p className="text-slate-500">Got questions? We've got answers.</p>
+            <h3 className="text-2xl md:text-4xl font-work font-semibold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h3>
+            <p className="text-slate-500 dark:text-slate-400">Got questions? We've got answers.</p>
           </div>
           <div className="space-y-4">
             {faqs.map((faq, index) => (
-              <div key={index} className="border border-slate-200 rounded-2xl bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+              <div key={index} className="border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-md dark:hover:shadow-none transition-shadow">
                 <button
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                  className="w-full flex items-center justify-between p-6 text-left bg-white hover:bg-slate-50 transition-colors"
+                  className="w-full flex items-center justify-between p-6 text-left bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                 >
-                  <span className="font-work font-medium text-lg text-slate-900">{faq.question}</span>
+                  <span className="font-work font-medium text-lg text-slate-900 dark:text-white">{faq.question}</span>
                   <motion.div
                     initial={false}
                     animate={{ rotate: openFaq === index ? 0 : -90 }}
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                   >
-                    <ChevronDown className="w-5 h-5 text-slate-500" />
+                    <ChevronDown className="w-5 h-5 text-slate-500 dark:text-slate-400" />
                   </motion.div>
                 </button>
                 <AnimatePresence initial={false}>
@@ -201,7 +214,7 @@ export function TargetMarket() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                     >
-                      <div className="p-6 pt-0 text-slate-600 leading-relaxed bg-white">
+                      <div className="p-6 pt-0 text-slate-600 dark:text-slate-400 leading-relaxed bg-white dark:bg-slate-900">
                         {faq.answer}
                       </div>
                     </motion.div>

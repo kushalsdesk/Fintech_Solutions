@@ -1,74 +1,47 @@
+import {
+  Outlet,
+  RouterProvider,
+  createRouter,
+  createRoute,
+  createRootRoute,
+} from '@tanstack/react-router';
 import { Navbar } from "./components/Navbar";
-import { Hero } from "./components/Hero";
-import { Services } from "./components/Services";
-import { Pricing } from "./components/Pricing";
-import { TargetMarket } from "./components/TargetMarket";
 import { Footer } from "./components/Footer";
-import { GridPattern } from "@/components/ui/grid-pattern";
-import { cn } from "@/lib/utils";
+import { Home } from "./pages/Home";
+import { About } from "./pages/About";
 
-export default function App() {
-  return (
-    <div className="min-h-screen bg-white text-slate-900 selection:bg-teal-100 selection:text-teal-900">
+const rootRoute = createRootRoute({
+  component: () => (
+    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 selection:bg-teal-100 selection:text-teal-900 dark:selection:bg-teal-900 dark:selection:text-teal-100">
       <Navbar />
-      <main>
-        <div className="relative w-full">
-          <GridPattern
-            width={30}
-            height={30}
-            squares={[
-              [4, 4], [5, 1], [8, 2], [5, 3], [5, 5], [10, 10], [12, 15],
-              [15, 10], [10, 15], [15, 10], [10, 15], [15, 10],
-              [20, 5], [25, 12], [30, 8], [35, 15], [40, 10], [45, 20],
-              [2, 18], [8, 22], [18, 25], [22, 30], [28, 28], [32, 35],
-              [50, 5], [55, 15], [60, 10], [65, 25], [70, 20],
-              [12, 28], [15, 30], [20, 35], [25, 40], [30, 45], [35, 50],
-              [40, 30], [45, 35], [50, 40], [55, 45], [60, 50], [65, 55],
-              [70, 40], [75, 45], [80, 50], [85, 55], [90, 60], [95, 65],
-              [100, 70], [105, 75], [110, 80], [115, 85], [120, 90],
-              [-5, 5], [-10, 10], [-15, 15], [-20, 20], [-25, 25], [-30, 30],
-              [5, 20], [10, 25], [15, 20], [20, 25], [25, 20], [30, 25],
-              [35, 20], [40, 25], [45, 20], [50, 25], [55, 20], [60, 25],
-              [65, 20], [70, 25], [75, 20], [80, 25], [85, 20], [90, 25],
-              [10, -5], [20, -10], [30, -5], [40, -10], [50, -5], [60, -10],
-              [2, 2], [3, 8], [7, 5], [11, 2], [14, 6], [18, 3], [22, 8],
-              [26, 4], [31, 2], [34, 7], [38, 4], [42, 8], [46, 3], [49, 9],
-              [52, 4], [56, 8], [59, 3], [63, 7], [67, 4], [71, 9], [74, 5],
-              [78, 2], [82, 7], [86, 3], [89, 8], [93, 4], [97, 9], [101, 5],
-              [104, 2], [108, 7], [112, 3], [116, 8], [119, 4], [123, 9],
-              [4, 12], [8, 16], [13, 11], [17, 15], [21, 12], [24, 17],
-              [29, 13], [33, 18], [37, 14], [41, 19], [44, 15], [48, 21],
-              [53, 16], [57, 22], [61, 17], [64, 23], [68, 18], [72, 24],
-              [77, 19], [81, 25], [84, 20], [88, 26], [92, 21], [96, 27],
-              [102, 22], [106, 28], [109, 23], [113, 29], [117, 24], [121, 30],
-              [6, 32], [9, 36], [14, 31], [19, 37], [23, 33], [27, 38],
-              [31, 34], [36, 39], [42, 35], [47, 41], [51, 36], [54, 42],
-              [58, 37], [62, 43], [66, 38], [69, 44], [73, 39], [79, 45],
-              [83, 41], [87, 46], [91, 42], [94, 47], [98, 43], [103, 48],
-              [107, 44], [111, 49], [114, 45], [118, 51], [122, 46], [125, 52],
-              [3, 42], [7, 46], [11, 41], [16, 47], [21, 43], [24, 48],
-              [28, 44], [32, 49], [38, 45], [43, 51], [48, 46], [52, 52],
-              [57, 47], [61, 53], [64, 48], [68, 54], [72, 49], [76, 55],
-              [81, 51], [84, 56], [89, 52], [93, 57], [97, 53], [101, 58],
-              [105, 54], [108, 59], [112, 55], [116, 61], [120, 56], [124, 62],
-              [-2, 12], [-6, 18], [-8, 24], [-12, 32], [-16, 38], [-22, 44],
-              [-28, 52], [-32, 58], [-38, 64], [-42, 72], [-46, 78], [-52, 84]
-            ]}
-            className={cn(
-              "mask-[radial-gradient(1000px_circle_at_center,white,transparent)]",
-              "fixed inset-0 h-screen w-screen skew-y-12 scale-150 opacity-40 z-0",
-              "fill-teal-500/20 stroke-slate-200"
-            )}
-          />
-          <div className="relative z-10">
-            <Hero />
-            <Services />
-            <Pricing />
-          </div>
-        </div>
-        <TargetMarket />
-      </main>
+      <Outlet />
       <Footer />
     </div>
-  );
+  ),
+});
+
+const indexRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/',
+  component: Home,
+});
+
+const aboutRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/about',
+  component: About,
+});
+
+const routeTree = rootRoute.addChildren([indexRoute, aboutRoute]);
+
+const router = createRouter({ routeTree });
+
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router;
+  }
+}
+
+export default function App() {
+  return <RouterProvider router={router} />;
 }
