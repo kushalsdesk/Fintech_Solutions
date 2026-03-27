@@ -33,9 +33,6 @@ export function About() {
               referrerPolicy="no-referrer"
             />
             <div className="absolute inset-0 bg-linear-to-t from-slate-900/80 to-transparent" />
-            <div className="absolute bottom-0 left-0 p-8">
-              <p className="text-white font-medium text-lg">Headquartered in the heart of the financial district.</p>
-            </div>
           </div>
         </div>
 
