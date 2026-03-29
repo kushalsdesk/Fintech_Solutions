@@ -1,4 +1,3 @@
-
 import { useEffect } from "react";
 import { useLocation } from "@tanstack/react-router";
 import { Hero } from "../components/Hero";
@@ -69,7 +68,7 @@ export function Home() {
           className={cn(
             "mask-[radial-gradient(1000px_circle_at_center,white,transparent)]",
             "fixed inset-0 h-screen w-screen skew-y-12 scale-150 opacity-40 z-0",
-            "fill-teal-500/20 stroke-slate-200"
+            "fill-teal-500/50 dark:fill-teal-400/40 stroke-slate-300/40 dark:stroke-slate-800/70"
           )}
         />
         <div className="relative z-10">
