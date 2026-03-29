@@ -37,7 +37,7 @@ export function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className="relative z-10 mt-8 text-lg md:text-xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto font-light leading-relaxed"
+        className="relative z-10 mt-8 text-lg md:text-xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto font-sans font-semibold leading-relaxed"
       >
         Taxation, compliance, accounting, and digital services—all under one
         roof. Focus on growing your business while we handle the complexities.

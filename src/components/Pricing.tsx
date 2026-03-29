@@ -111,7 +111,7 @@ export function Pricing() {
           <h2 className="text-3xl md:text-5xl font-work font-semibold mb-6 text-slate-900 dark:text-white">
             Transparent Pricing
           </h2>
-          <p className="text-slate-500 text-lg md:text-xl max-w-2xl mx-auto font-light">
+          <p className="text-slate-500 text-lg md:text-xl max-w-2xl mx-auto font-sans font-semibold">
             Find the ideal plan that fits your budget and goals. Make informed
             choices with ease.
           </p>
