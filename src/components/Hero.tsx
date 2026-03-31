@@ -29,7 +29,7 @@ export function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="relative z-10 text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter max-w-5xl mx-auto leading-[1.1] text-slate-900 dark:text-white"
+        className="relative z-10 text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tighter max-w-5xl mx-auto leading-[1.1] text-slate-900 dark:text-white"
       >
         A One Stop Solution for <br className="hidden md:block" />
         <AuroraText colors={["#0d9488", "#0ea5e9", "#2563eb"]}>Individuals & Business</AuroraText>

@@ -11,7 +11,7 @@ export function Footer() {
         <div className="flex flex-col lg:flex-row lg:justify-around gap-12 mb-16">
           <div className="max-w-sm">
             <div className="flex items-center gap-2 mb-6">
-              <img src="/logo.png" alt="FinTech Solutions Logo" className="w-8 h-8 object-contain" />
+              <img src="/logo.webp" alt="FinTech Solutions Logo" className="w-8 h-8 object-contain" />
               <span className="font-work font-semibold text-xl tracking-tight text-slate-900 dark:text-white">
                 FinTech Solutions
               </span>
