@@ -23,6 +23,7 @@
     "express": "^4.22.1",
     "framer-motion": "^12.38.0",
     "lucide-react": "^0.546.0",
+    "motion": "^12.38.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "shadcn": "^4.1.0",
