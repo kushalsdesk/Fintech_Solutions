@@ -1,7 +1,9 @@
+import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
-import { HeroIllustration } from "./HeroIllustration";
 import { AuroraText } from "@/components/ui/aurora-text";
+
+const HeroIllustration = lazy(() => import("./HeroIllustration").then(module => ({ default: module.HeroIllustration })));
 
 export function Hero() {
   return (
@@ -37,7 +39,7 @@ export function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className="relative z-10 mt-8 text-lg md:text-xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto font-sans font-semibold leading-relaxed"
+        className="relative z-10 mt-8 text-lg md:text-xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto font-light leading-relaxed"
       >
         Taxation, compliance, accounting, and digital services—all under one
         roof. Focus on growing your business while we handle the complexities.
@@ -45,7 +47,9 @@ export function Hero() {
 
 
 
-      <HeroIllustration />
+      <Suspense fallback={<div className="h-[500px] w-full flex items-center justify-center"><div className="w-8 h-8 rounded-full border-2 border-teal-500 border-t-transparent animate-spin" /></div>}>
+        <HeroIllustration />
+      </Suspense>
     </section>
   );
 }
