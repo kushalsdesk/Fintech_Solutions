@@ -26,12 +26,10 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         output: {
           manualChunks: {
-            'react-vendor': ['react', 'react-dom'],
             'framer-motion': ['framer-motion', 'motion'],
             'router': ['@tanstack/react-router'],
             'ui-utils': ['clsx', 'tailwind-merge', 'class-variance-authority'],
             'lucide': ['lucide-react'],
-            'genai': ['@google/genai'],
           },
         },
       },

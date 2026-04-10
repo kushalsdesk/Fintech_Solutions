@@ -68,8 +68,8 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 shrink-0 text-teal-600" />
-                <a href="mailto:fintechsolutions26@gmail.com" className="hover:text-teal-600 transition-colors">
-                  fintechsolutions26@gmail.com
+                <a href="mailto:fintechsolutionsinfo@gmail.com" className="hover:text-teal-600 transition-colors">
+                  fintechsolutionsinfo@gmail.com
                 </a>
               </li>
             </ul>

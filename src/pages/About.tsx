@@ -23,7 +23,7 @@ export function About() {
                 <img
                   src="/header.jpg"
                   alt="Suvodeep Chanda - Founder"
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
               </div>
