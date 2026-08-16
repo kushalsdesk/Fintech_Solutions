@@ -38,14 +38,6 @@ export function Footer() {
               >
                 <img src="/social/whatsapp.svg" alt="WhatsApp" className="w-6 h-6 " />
               </a>
-              <a
-                href="https://cleartax.in/gst-number-search/19CLTPC2930D1Z5"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-10 px-5 rounded-full bg-teal-600 text-white text-sm font-medium flex items-center justify-center hover:bg-teal-700 transition-colors shadow-sm ml-2"
-              >
-                GSTIN: 19CLTPC2930D1Z5
-              </a>
             </div>
           </div>
 
