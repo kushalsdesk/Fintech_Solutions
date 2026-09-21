@@ -213,9 +213,6 @@ export function Pricing() {
                         />
                       </span>
                     </div>
-                    <span className={`mt-2 text-[10px] font-bold px-2 py-1 rounded-md bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 border border-teal-100 dark:border-teal-800 self-start shrink-0 transition-opacity duration-300 ${isAnimatingPrice ? "opacity-0" : "opacity-100"}`}>
-                      +18% GST
-                    </span>
                   </div>
 
                   {/* Billing label */}
